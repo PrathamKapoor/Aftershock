@@ -1,146 +1,189 @@
 <div align="center">
 
-<a href="https://aftershock-harbour.vercel.app/"><img src="docs/assets/aftershock-wordmark.svg" alt="Aftershock" width="460"></a>
+<a href="https://aftershock-harbour.vercel.app/"><img src="docs/assets/aftershock-wordmark.svg" alt="Aftershock" width="380"></a>
 
-<h2>Recovery that survives disruption.</h2>
+<h3>Recovery that survives disruption.</h3>
 
-<p>An agentic event-recovery workbench that turns disruptions into constraint-verified schedule repairs, preserves completed actions when conditions change, and publishes a consistent schedule under organizer control.</p>
+<p>An agentic event-recovery workbench that turns room closures into constraint-verified schedule repairs, keeps completed actions when a second disruption hits, and publishes a consistent attendee schedule under organizer control.</p>
 
-[![Next.js 16.4.6](https://img.shields.io/badge/Next.js-16.4.6-171923?style=flat-square&logo=nextdotjs)](web/package.json)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.168.5-009688?style=flat-square&logo=fastapi&logoColor=white)](requirements.txt)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?style=flat-square&logo=postgresql&logoColor=white)](docs/phase2.md)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-0f172a?style=flat-square&logo=nextdotjs)](web/package.json)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.168.5-0f766e?style=flat-square&logo=fastapi&logoColor=white)](requirements.txt)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-2d55a0?style=flat-square&logo=postgresql&logoColor=white)](docs/phase2.md)
 [![Recovery checks](https://github.com/PrathamKapoor/Aftershock/actions/workflows/ci.yml/badge.svg)](https://github.com/PrathamKapoor/Aftershock/actions/workflows/ci.yml)
 
-**[Live product](https://aftershock-harbour.vercel.app/)** · **[Launch recovery demo ↗](https://aftershock-harbour.vercel.app/workbench/?demo=1)** · [Judge walkthrough](#try-aftershock) · [Architecture](#architecture) · [Quickstart](#run-locally)
+**[Live product](https://aftershock-harbour.vercel.app/)** · **[Launch recovery demo ↗](https://aftershock-harbour.vercel.app/workbench/?demo=1)** · [Gallery](#product-gallery) · [Walkthrough](#try-aftershock) · [Architecture](#architecture) · [Run locally](#run-locally)
 
 <sub>No account required · Fictional Harbour Summit event · Structured recovery mode</sub>
+
+<br />
+
+<a href="https://aftershock-harbour.vercel.app/workbench/?demo=1"><img src="docs/assets/aftershock-hero.png" alt="Aftershock recovery workbench showing Auditorium A closed, proposed Studio B keynote move, and live recovery stage strip" width="100%"></a>
 
 </div>
 
 ---
 
-## Recover the workflow, not just the timetable.
+## Recover the workflow, not just the timetable
 
-A keynote loses its room. A replacement is approved. A volunteer is already redirecting arrivals when the backup venue becomes unavailable.
+A keynote loses its room. A replacement is approved. A volunteer is already redirecting arrivals when the backup venue closes too.
 
-Aftershock does not restart the workflow from scratch. It invalidates the obsolete approval, retains the completed redirect, searches for a feasible replacement and requires a new organizer decision before publishing. The attendee schedule and calendar are then checked against the approved revision.
+Aftershock does not restart from scratch or silently overwrite live commitments. It invalidates the obsolete approval, preserves the completed redirect receipt, searches for a feasible replacement, and requires a fresh organizer decision before anything changes for attendees.
 
 <div align="center">
-<img src="docs/assets/recovery-loop.svg" alt="Recovery loop: detect, plan, verify, approve, execute, recover, publish. A second disruption invalidates the old approval and loops back to planning while committed effects remain." width="100%">
+<img src="docs/assets/recovery-loop.svg" alt="Recovery loop: Detect, Plan, Verify, Approve, Execute, Recover, Publish. A new disruption invalidates the stale approval and loops back to planning while committed effects remain." width="100%">
 </div>
-
-The flow above illustrates the product's recovery logic, not a screenshot of the interface. [Open the interactive workbench](https://aftershock-harbour.vercel.app/workbench/?demo=1) to explore the actual timeline, decisions and receipts.
-
-## The recovery experience
 
 | Stage | What the organizer sees |
 | --- | --- |
-| **Detect** | The closure and its affected time window, alongside the current event schedule. |
-| **Plan** | Ranked repair options with changed sessions, time displacement, affected seats and booking cost. |
-| **Verify** | Constraint checks; infeasible and budget-limited unknown outcomes remain distinct. |
-| **Approve** | A concrete plan and the effects that will be committed, bound to a revision and digest. |
-| **Execute** | Room reservations, schedule publication and sandbox actions, with durable receipts. |
-| **Recover** | A second closure invalidates the old decision. Completed effects stay recorded while unfinished work is replanned. |
-| **Publish** | The corrected schedule, attendee changes and iCalendar export, checked by independent public readback. |
+| **Detect** | The closed room and time window alongside the current event schedule. |
+| **Plan** | Feasible repair options ranked by moves, displaced minutes, affected seats, and cost. |
+| **Verify** | Independent hard-constraint checks; infeasible and budget-limited unknown results stay distinct. |
+| **Approve** | A concrete plan bound to its revision, digest, and intended effects. |
+| **Execute** | Reservations, publication, and sandbox notifications written with durable receipts. |
+| **Recover** | A second closure invalidates the stale approval while committed effects remain recorded. |
+| **Publish** | Updated attendee schedule and `.ics` calendar verified against the approved revision. |
 
-On the normal path execution publishes directly; recovery is entered when an interruption or changed condition requires a fresh plan. In the API, run states include `initial`, `ready`, `paused`, `verified`, `infeasible`, `unknown` and `failed`. The loop is a workflow view rather than seven distinct backend state values.
+---
 
-## Built for controlled recovery
+## Product gallery
 
-### Constraint-aware alternatives
+### Landing page & initial workbench
 
-Compare genuine alternatives instead of blindly moving a session to the next empty room. The bounded deterministic search considers capacity, AV/projector requirements, room hours and reservations, speaker/cohort conflicts, exclusive resources, pinned sessions, travel buffers and cost. Select the objective that matters: fewest moves, keeping start times or lowest extra cost.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/01-landing.png" alt="Aftershock landing page showing asymmetric hero and live HTML5 Canvas recovery illustration" width="100%">
+      <br><sub><b>Landing page</b> — Product-led hero and Canvas recovery story</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/02-workbench.png" alt="Aftershock initial workbench ready state showing compact closure controls, room schedule, constraints, and Event Wizard" width="100%">
+      <br><sub><b>Recovery workbench</b> — Ready state, constraints, and Event Wizard</sub>
+    </td>
+  </tr>
+</table>
 
-### Human decisions with revision safety
+### Repair alternatives & human approval
 
-An approval binds the selected plan, digest, revision and intended effects. Changed conditions make an earlier approval stale; the server rejects that decision instead of letting an obsolete schedule silently overwrite the new state. Simulations and optional incident-note interpretation are not authorization to execute.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/03-repair-alternatives.png" alt="Proposed recovery timeline after Auditorium A closes from 10:00 to 14:00" width="100%">
+      <br><sub><b>Proposed repair</b> — Visual schedule diff with recovery stage strip</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/04-human-approval.png" alt="Organizer comparing Hall D 11:00 and other feasible alternatives with pause after volunteer redirect checked" width="100%">
+      <br><sub><b>Human approval</b> — Explicit options, tie-break rule, and pause gate</sub>
+    </td>
+  </tr>
+</table>
 
-### Interruption-safe execution
+### Second disruption, replanning & durable receipts
 
-A committed volunteer redirect has a durable receipt. When the next disruption arrives, Aftershock replans outstanding work without assigning that volunteer again. Transactional writes and retry keys protect the modeled effects against duplicate insertion. The [execution contract](contracts/v1.md) defines the exact behavior.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/05-second-disruption.png" alt="Reservation paused after volunteer redirect with Hall D and Studio B selected as additional closures" width="100%">
+      <br><sub><b>Second disruption</b> — Backup rooms close mid-recovery</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/06-recovery-execution.png" alt="Replacement plan after replanning showing stale approval invalidated and volunteer redirect retained once" width="100%">
+      <br><sub><b>Replanning</b> — Obsolete approval rejected; redirect kept once</sub>
+    </td>
+  </tr>
+</table>
 
-### Consistent attendee publication
+<p align="center">
+  <img src="docs/assets/07-execution-receipts.png" alt="Internal verification checks and durable recovery receipts after publishing the corrected schedule" width="100%">
+  <br><sub><b>Verification &amp; receipts</b> — Internal checks, durable receipt keys, and sandbox publication confirmation</sub>
+</p>
 
-After approval, the published schedule, calendar and sandbox notification outbox are updated together. Independent readback checks the public results against the approved state. Attendees use a read-only link, see changed sessions, and can download an updated `.ics` calendar without accessing the organizer's workspace.
+### Attendee schedule & responsive layouts
 
-### Bring another event
+<table>
+  <tr>
+    <td width="58%" align="center">
+      <img src="docs/assets/08-attendee.png" alt="Independent read-only attendee schedule showing updated room assignments and Add to calendar button" width="100%">
+      <br><sub><b>Attendee schedule</b> — Read-only link with <code>.ics</code> calendar export</sub>
+    </td>
+    <td width="21%" align="center">
+      <img src="docs/assets/09-mobile-workbench.png" alt="Mobile organizer workbench at 390px width" width="100%">
+      <br><sub><b>Mobile organizer</b></sub>
+    </td>
+    <td width="21%" align="center">
+      <img src="docs/assets/10-mobile-attendee.png" alt="Mobile attendee schedule at 390px width" width="100%">
+      <br><sub><b>Mobile attendee</b></sub>
+    </td>
+  </tr>
+</table>
 
-Import an event as JSON or paired CSV, preview the normalized data, and explicitly create a new run. The Tidal example demonstrates competing objectives on a different schedule. [Organizer guide](docs/organizer.md) covers accepted fields, limits and import steps.
+---
+
+## Core capabilities
+
+- **Constraint-verified planning** — Bounded deterministic search respects room capacity, AV/projector needs, operating hours, speaker/cohort conflicts, exclusive resources, pinned sessions, buffers, and room cost.
+- **Independent validation** — A separate validator confirms every displayed plan satisfies hard constraints; budget-limited searches report `unknown` instead of guessing.
+- **Revision-bound human approval** — Approvals bind the selected plan, digest, revision, and intended effects. Stale approvals are rejected when conditions change.
+- **Interruption-safe execution** — Durable receipts and idempotency keys protect committed actions (such as a volunteer redirect) from duplication during replanning.
+- **Consistent attendee publication** — Schedule, calendar export, and sandbox notification outbox commit together behind a read-only token isolated from organizer controls.
+- **Non-JSON Event Wizard & imports** — Configure rooms, capacities, and sessions directly in the Event Wizard, or preview/import JSON and paired CSV schedules (including the Tidal example).
+- **Optional bounded investigation** — Server-side incident-note interpretation via Thinking Machines Inkling 2 Small (NVIDIA) uses read-only tools only; it cannot approve or execute changes.
+
+---
 
 ## Try Aftershock
 
-**[Start the recovery demo — no account needed](https://aftershock-harbour.vercel.app/workbench/?demo=1)**
+**[Launch the Harbour Summit demo — no account required](https://aftershock-harbour.vercel.app/workbench/?demo=1)**
 
-The Harbour Summit scenario is designed to demonstrate the second failure, not merely the first successful repair.
+1. Open **Attendee view** in a separate tab. Keep the default **Auditorium A** closure and select **Find repairs**.
+2. Choose **Hall D · 11:00**, enable **Pause after volunteer redirect**, and approve. Reload to confirm the committed receipt persists.
+3. Keep **Hall D + Studio B** selected and click **Replan with closures**. The earlier approval is invalidated automatically.
+4. Approve **Move keynote to B · 10:00**. The keynote moves to Studio B, the workshop moves to Seminar C, and the volunteer redirect stays recorded once.
+5. Refresh the attendee tab to see the updated rooms and download the `.ics` calendar.
+6. Select **Close all AV rooms** to inspect an explicit infeasible outcome.
 
-1. Open **Attendee view** in another tab. In the workbench, keep the default Auditorium A closure and choose **Find repairs**.
-2. Select **Hall D · 11:00**. Enable **Pause after volunteer redirect** and approve. Reload to inspect the retained receipt.
-3. With **Hall D + Studio B** selected, choose **Replan with closures**. The original approval is no longer current.
-4. Approve **Move keynote to B · 10:00**. The keynote moves to Studio B and the design workshop to Seminar C; the existing volunteer redirect remains.
-5. Refresh the attendee tab and download the calendar. Compare the published schedule with the organizer's approved recovery.
-6. For a negative control, try **Close all AV rooms** and inspect the infeasible outcome.
+[Walkthrough outline](docs/submission.md#walkthrough-outline) · [Organizer guide](docs/organizer.md)
 
-[Under-three-minute walkthrough outline](docs/submission.md#walkthrough-outline) · [Organizer guide](docs/organizer.md)
+---
 
 ## Architecture
 
-The same deterministic planning and verification core serves manual input and the optional bounded model-assisted investigator. A model may interpret an incident and request read-only tools; it cannot grant approval or directly commit effects.
+<div align="center">
+<img src="docs/assets/architecture.svg" alt="Aftershock system architecture separating the optional AI investigator from deterministic planning, independent validation, human approval, transactional execution, PostgreSQL persistence, recovery protection, and read-only attendee publication." width="100%">
+</div>
 
-```mermaid
-flowchart TD
-    O[Organizer workbench] --> I[Structured incident API]
-    O -. Optional incident note .-> A[Bounded investigator]
-    A <--> T[Read event and simulate alternatives]
-    A --> E[Validate extracted incident evidence]
-    E --> I
-    I --> S[Deterministic constraint search]
-    S --> V[Independent constraint validator]
-    V --> C[Compare feasible repairs]
-    S --> U[Infeasible or budget-limited unknown]
-    C --> H{Organizer approves plan and revision}
-    H --> X[Transactional execution]
-    X --> D[(Run state, effect keys and receipts)]
-    X --> P[Published schedule, calendar and sandbox outbox]
-    D --> R[Resume after interruption]
-    R --> F[New closure invalidates stale approval]
-    F --> I
-    P --> G[Read-only attendee API]
-    G --> Q[Independent public readback]
-    Q --> W[Verification result]
-```
-
-| Boundary | Responsibility |
+| Component | Responsibility |
 | --- | --- |
-| [Web client](web/) | Event timeline, option comparison, approval controls, recovery journal and attendee schedule. |
-| [FastAPI application](app.py) | Owner session and public-token endpoints; validates request and revision boundaries. |
-| [Planner and validator](engine/) | Bounded search and independently implemented hard-constraint checks. |
-| [Service layer](service/) | Incident interpretation, revision-aware execution, persistence and public readback. |
-| [Storage adapter](service/storage.py) | SQLite for local use; PostgreSQL for shared hosted persistence. |
-| [Optional investigator](service/agent.py) | Reads event facts and simulates permitted objectives within bounded tool/time budgets. |
+| [Web client](web/) | Landing Canvas, state-dependent workbench, Event Wizard, activity feed, and attendee view. |
+| [FastAPI app](app.py) | Owner session and read-only public-token routes with strict request and revision validation. |
+| [Engine](engine/) | Bounded constraint search and independently implemented hard-constraint validator. |
+| [Service layer](service/) | Revision-aware execution, receipts, replay protection, and public readback. |
+| [Storage](service/storage.py) | SQLite locally; pooled Neon PostgreSQL in production. |
+| [Optional investigator](service/agent.py) | Bounded read-only tool loop; never approves or commits side effects. |
 
-**Deployed workflow:** structured incident input does not require live inference. The optional Thinking Machines Inkling 2 Small integration via NVIDIA requires a separately configured backend credential; live inference is not claimed verified on the final deployment.
+**Deployed mode:** Structured incident input works without any external model key. Live NVIDIA Inkling inference requires a separately configured backend credential and is not claimed enabled on the public demo.
 
-[API contract](contracts/v1.md) · [Additive contract](contracts/phase2.md) · [Research notes](docs/research.md)
+[API v1 contract](contracts/v1.md) · [Phase 2 contract](contracts/phase2.md) · [Research notes](docs/research.md)
+
+---
 
 ## Tech stack
 
-| Layer | Technology & manifest version | Why this choice |
-| --- | --- | --- |
-| Application UI | Next.js **16.4.6**, React **19.3.1** | Static-exported organizer and attendee surfaces served alongside the API. |
-| Interface | TypeScript **5.x**, Tailwind CSS **4.x**, Base UI **1.3+**, Lucide | Typed domain UI, accessible primitives and compact operational displays. |
-| Backend | Python **3.12**, FastAPI **0.168.5**, Pydantic **2.14.4**, Uvicorn **0.58.0** | Explicit request contracts, validation and one application service for local and hosted operation. |
-| Planning | Project-native bounded constraint search and independent validator | Reproducible feasibility decisions, objective ranking and explicit abstention when the search budget runs out. |
-| Persistence | SQLite, Neon PostgreSQL, Psycopg **3.3.3** | Zero-config local operation and transactional hosted state. PostgreSQL 17 is used in CI. |
-| Optional AI | Thinking Machines Inkling 2 Small via NVIDIA | Bounded incident interpretation and proposal tools; deterministic execution remains separate. |
-| Calendar | iCalendar **7.3.3** | Portable calendar files with stable session identity and revision information. |
-| Verification | pytest **9.2.0**, Playwright **1.66.1**, Ruff **0.17.8**, GitHub Actions | Backend checks, browser journeys, persistence and public export validation. |
-| Hosting | Vercel | Serves the application and exported frontend from a public URL. |
+| Layer | Technology |
+| --- | --- |
+| Frontend | Next.js 16.4.6 (static export), React 19.3.1, TypeScript 5.x, CSS Modules, Tailwind CSS 4.x, Base UI 1.3+, Lucide, HTML5 Canvas |
+| Backend | Python 3.12, FastAPI 0.168.5, Pydantic 2.14.4, Uvicorn 0.58.0 |
+| Persistence | Neon PostgreSQL (production), SQLite (local), Psycopg 3.3.3 |
+| Calendar | iCalendar 7.3.3 (`.ics` with stable UIDs and revision sequence) |
+| Optional AI | Thinking Machines Inkling 2 Small via NVIDIA |
+| Hosting & CI | Vercel, GitHub Actions, Playwright, pytest, Ruff |
 
-Exact dependency definitions: [Python requirements](requirements.txt) · [Frontend manifest](web/package.json) · [Frontend lockfile](web/package-lock.json).
+Manifests: [requirements.txt](requirements.txt) · [web/package.json](web/package.json) · [web/package-lock.json](web/package-lock.json)
+
+---
 
 ## Run locally
 
-**Prerequisites:** Git, Python 3.12, Node.js 24 or newer and npm.
+**Prerequisites:** Git, Python 3.12, Node.js 24+, and npm.
 
 ### Windows PowerShell
 
@@ -156,8 +199,6 @@ npm.cmd --prefix web run check
 
 ### Linux
 
-The CI workflow uses Python 3.12 and Node 24 on Ubuntu.
-
 ```bash
 git clone https://github.com/PrathamKapoor/Aftershock.git
 cd Aftershock
@@ -168,40 +209,26 @@ npm --prefix web run check
 .venv/bin/python start.py --port 8766
 ```
 
-Open [localhost:8766](http://127.0.0.1:8766/) or [the local workbench](http://127.0.0.1:8766/workbench/). SQLite initializes locally; structured recovery requires no provider key.
+Open [localhost:8766](http://127.0.0.1:8766/) or [the local workbench](http://127.0.0.1:8766/workbench/). SQLite initializes automatically on startup; no API key is required for structured recovery. For hosted deployments, set `AFTERSHOCK_DATABASE_URL` to a pooled PostgreSQL connection string and serve `main:app`. See [.env.example](.env.example).
 
-### Configuration
-
-- **Local:** the launcher defaults to manual mode and loopback binding. See [environment variables](.env.example); values belong in the process environment, not a frontend bundle. The app does not automatically load a dotenv file.
-- **Hosted:** configure a pooled PostgreSQL connection as `AFTERSHOCK_DATABASE_URL` in the server's secret store, and serve `main:app`. Use `/readyz` to check storage readiness.
-- **Optional live investigation:** configure credentials server-side only. `start.py --live` runs a synthetic provider canary before serving. See the [organizer guide](docs/organizer.md#optional-note-input). Never submit real participant records to the demo.
-
-### Verify your installation
-
-```powershell
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m pytest -q
-npm.cmd --prefix web run check
-```
-
-The [CI workflow](.github/workflows/ci.yml) also runs PostgreSQL integration checks, evaluation commands and Chromium journeys. See [reproduction commands](docs/reproduce.md) and [verification documentation](docs/phase2.md) for the methodology and linked raw evidence.
+---
 
 ## Documentation
 
 | Guide | Contents |
 | --- | --- |
-| [Organizer guide](docs/organizer.md) | Event import, objectives, data validation and optional note input |
-| [API v1](contracts/v1.md) · [Phase 2 contract](contracts/phase2.md) | Endpoints, states, approval and publication contracts |
-| [Submission walkthrough](docs/submission.md) | Repeatable judging itinerary and presentation outline |
-| [Verification archive](docs/phase2.md) · [Earlier verification](docs/verification.md) | Dated evidence and reproduction guidance |
-| [FAQ](docs/faq.md) | Operational questions and boundaries |
-| [GitHub Actions](https://github.com/PrathamKapoor/Aftershock/actions) | Current CI status and execution history |
+| [Organizer guide](docs/organizer.md) | Event creation, JSON/CSV import, objectives, and optional note input |
+| [API v1](contracts/v1.md) · [Phase 2](contracts/phase2.md) | Endpoints, state machine, approval, and publication contracts |
+| [Reproduction guide](docs/reproduce.md) | Commands for local checks, persistence, and browser verification |
+| [Verification notes](docs/phase2.md) · [Earlier notes](docs/verification.md) | Dated technical evidence and raw artifacts |
+| [Submission walkthrough](docs/submission.md) | Repeatable judging itinerary |
+| [FAQ](docs/faq.md) | Boundaries and operational questions |
 
-## Scope and credits
+---
 
-Aftershock is a bounded event-operations prototype: one Asia/Kolkata event day, up to eight rooms, twelve sessions and six movable sessions. The demo uses fictional records. Reservations, volunteer assignments and notifications are sandbox effects, not external venue bookings, staffing actions or delivered messages. A budget-limited unknown is not treated as infeasibility or a verified repair. Hosted durability and provider behavior should be assessed separately from local checks.
+## Scope & credits
 
-Third-party components retain their original notices, including the [frontend scaffold license](web/LICENSE) and [provenance and credits](THIRD_PARTY.md). No repository-wide license is asserted here.
+Aftershock models one Asia/Kolkata event day with up to eight rooms, twelve sessions, and six movable sessions. The public demo uses fictional event records; reservations, volunteer assignments, and notifications are sandbox effects rather than live external bookings or delivered messages. Third-party assets retain their original licenses in [THIRD_PARTY.md](THIRD_PARTY.md) and [web/LICENSE](web/LICENSE).
 
 <div align="center">
 

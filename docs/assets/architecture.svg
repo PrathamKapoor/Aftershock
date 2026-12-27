@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="620" viewBox="0 0 1440 620" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Aftershock System Architecture</title>
+  <desc id="arch-desc">Organizer workbench feeds either the structured incident API or an optional bounded AI investigator. Deterministic constraint search and an independent validator produce feasible options. Human approval gates transactional execution, durable persistence, recovery/replay protection, attendee publication, and independent public readback.</desc>
+  <defs>
+    <marker id="a-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="a-cobalt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#3b66c4"/>
+    </marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="a-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="620" rx="18" fill="#0d1624" stroke="#1e2d45" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="54" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#7aa2f7" letter-spacing="1.6">SYSTEM ARCHITECTURE</text>
+  <text x="48" y="88" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" fill="#f1f5f9">Deterministic planning, human authority, interruption-safe execution.</text>
+
+  <!-- Subtle trust boundary zone: Planning & Validation -->
+  <rect x="440" y="132" width="380" height="232" rx="12" fill="rgba(59,102,196,0.06)" stroke="rgba(122,162,247,0.28)" stroke-dasharray="5 5"/>
+  <text x="458" y="156" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#7aa2f7" letter-spacing="1">DETERMINISTIC CORE</text>
+
+  <!-- Row 1: Entry -->
+  <rect x="48" y="176" width="184" height="72" rx="10" fill="#152236" stroke="#334866" stroke-width="1.5"/>
+  <text x="140" y="207" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#f1f5f9">Organizer workbench</text>
+  <text x="140" y="229" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#94a3b8">Next.js static export</text>
+
+  <!-- Optional AI Investigator -->
+  <rect x="48" y="294" width="184" height="76" rx="10" fill="#141f31" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="140" y="325" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#cbd5e1">Optional AI investigator</text>
+  <text x="140" y="346" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Bounded · read-only tools</text>
+
+  <!-- Structured Incident API -->
+  <rect x="268" y="176" width="142" height="72" rx="10" fill="#152236" stroke="#334866" stroke-width="1.5"/>
+  <text x="339" y="207" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#f1f5f9">Incident API</text>
+  <text x="339" y="229" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#94a3b8">FastAPI · Pydantic</text>
+
+  <!-- Deterministic Planner -->
+  <rect x="462" y="176" width="156" height="72" rx="10" fill="#1a2c48" stroke="#4f74b8" stroke-width="1.5"/>
+  <text x="540" y="207" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#eef4ff">Planning engine</text>
+  <text x="540" y="229" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#a8c0e8">Bounded search</text>
+
+  <!-- Independent Validator -->
+  <rect x="646" y="176" width="156" height="72" rx="10" fill="#1a2c48" stroke="#4f74b8" stroke-width="1.5"/>
+  <text x="724" y="207" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#eef4ff">Constraint validator</text>
+  <text x="724" y="229" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#a8c0e8">Independent checks</text>
+
+  <!-- Infeasible / Unknown -->
+  <rect x="530" y="282" width="196" height="58" rx="9" fill="#1b2130" stroke="#475569" stroke-width="1.2"/>
+  <text x="628" y="308" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="500" fill="#cbd5e1">Infeasible or unknown</text>
+  <text x="628" y="326" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">Explicit abstention on limit</text>
+
+  <!-- Human Approval Boundary -->
+  <rect x="854" y="168" width="174" height="88" rx="10" fill="#2a2118" stroke="#d97706" stroke-width="1.8"/>
+  <text x="941" y="199" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#fef3c7">Human approval</text>
+  <text x="941" y="220" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#fcd34d">Plan + revision + digest</text>
+  <text x="941" y="238" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#d6b27f">Stale decisions rejected</text>
+
+  <!-- Transactional Execution -->
+  <rect x="1064" y="176" width="166" height="72" rx="10" fill="#132c2a" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="1147" y="207" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6fffb">Transactional</text>
+  <text x="1147" y="229" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#99f6e4">execution</text>
+
+  <!-- Public Publication -->
+  <rect x="1258" y="176" width="134" height="72" rx="10" fill="#132c2a" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="1325" y="207" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e6fffb">Attendee &amp; ICS</text>
+  <text x="1325" y="229" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#99f6e4">Read-only token</text>
+
+  <!-- Durable Persistence -->
+  <rect x="1014" y="346" width="236" height="74" rx="10" fill="#152236" stroke="#3b66c4" stroke-width="1.5"/>
+  <text x="1132" y="377" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#f1f5f9">Durable persistence</text>
+  <text x="1132" y="399" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#94a3b8">PostgreSQL (Neon) · SQLite local</text>
+
+  <!-- Recovery & Replay Protection -->
+  <rect x="646" y="454" width="320" height="72" rx="10" fill="#2a2118" stroke="#d97706" stroke-width="1.5"/>
+  <text x="806" y="485" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#fef3c7">Recovery &amp; replay protection</text>
+  <text x="806" y="507" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#fcd34d">Keeps committed receipts · rejects stale approval</text>
+
+  <!-- Independent Public Readback -->
+  <rect x="1164" y="454" width="228" height="72" rx="10" fill="#132c2a" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="1278" y="485" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6fffb">Public readback</text>
+  <text x="1278" y="507" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#99f6e4">Independent schedule check</text>
+
+  <!-- Connectors -->
+  <path d="M232 212 H265" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-slate)"/>
+  <path d="M140 248 V290" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#a-slate)"/>
+  <path d="M232 332 H339 V252" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 4" fill="none" marker-end="url(#a-slate)"/>
+  <path d="M410 212 H458" stroke="#3b66c4" stroke-width="1.8" marker-end="url(#a-cobalt)"/>
+  <path d="M618 212 H642" stroke="#3b66c4" stroke-width="1.8" marker-end="url(#a-cobalt)"/>
+  <path d="M540 248 V278" stroke="#64748b" stroke-width="1.4" marker-end="url(#a-slate)"/>
+  <path d="M802 212 H850" stroke="#d97706" stroke-width="1.8" marker-end="url(#a-amber)"/>
+  <path d="M1028 212 H1060" stroke="#0f766e" stroke-width="1.8" marker-end="url(#a-teal)"/>
+  <path d="M1230 212 H1254" stroke="#0f766e" stroke-width="1.8" marker-end="url(#a-teal)"/>
+  <path d="M1147 248 V342" stroke="#3b66c4" stroke-width="1.8" marker-end="url(#a-cobalt)"/>
+  <path d="M1014 383 H806 V450" stroke="#d97706" stroke-width="1.8" fill="none" marker-end="url(#a-amber)"/>
+  <path d="M646 490 H339 V252" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 4" fill="none" marker-end="url(#a-amber)"/>
+  <text x="415" y="479" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#fcd34d">New disruption → replan remaining work</text>
+  <path d="M1325 248 V450" stroke="#0f766e" stroke-width="1.8" marker-end="url(#a-teal)"/>
+
+  <!-- Footer legend -->
+  <text x="48" y="580" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#7c8ea6">The optional AI investigator cannot grant approval, bypass validation, or commit side effects directly.</text>
+</svg>
