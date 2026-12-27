@@ -1,7 +1,9 @@
 "use client";
 
+import { ArrowUpRight, CalendarDays, MapPin, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import styles from "./schedule.module.css";
 
 type PublicSession = {
   id: string;
@@ -10,6 +12,7 @@ type PublicSession = {
   start: number;
   duration: number;
 };
+
 type PublicSchedule = {
   name: string;
   date: string;
@@ -19,17 +22,27 @@ type PublicSchedule = {
   zone?: string;
   rooms?: { id: string; name: string }[];
 };
+
+type ScheduleState = {
+  token: string;
+  schedule: PublicSchedule | null;
+  previous: PublicSchedule | null;
+  error?: string;
+};
+
 const format = (minutes: number) =>
   `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 
+const subscribeToLocation = (listener: () => void) => {
+  window.addEventListener("popstate", listener);
+  return () => window.removeEventListener("popstate", listener);
+};
+
 export default function AttendeePage() {
-  const [schedule, setSchedule] = useState<PublicSchedule | null>(null);
-  const [error, setError] = useState("");
+  const [state, setState] = useState<ScheduleState | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const search = useSyncExternalStore(
-    (listener) => {
-      window.addEventListener("popstate", listener);
-      return () => window.removeEventListener("popstate", listener);
-    },
+    subscribeToLocation,
     () => window.location.search,
     () => "",
   );
@@ -37,111 +50,169 @@ export default function AttendeePage() {
 
   useEffect(() => {
     if (!token) return;
-    let active = true;
+    const controller = new AbortController();
+    let pending = false;
     const refresh = async () => {
+      if (pending) return;
+      pending = true;
       try {
         const response = await fetch(
           `/api/v1/public/${encodeURIComponent(token)}/schedule`,
-          { cache: "no-store" },
+          { cache: "no-store", signal: controller.signal },
         );
-        const value: unknown = await response.json();
-        if (!response.ok)
-          throw new Error("This public schedule could not be loaded.");
-        if (active) {
-          setSchedule(value as PublicSchedule);
-          setError("");
+        if (response.status === 404 || response.status === 410) {
+          if (!controller.signal.aborted) {
+            setState({
+              token,
+              schedule: null,
+              previous: null,
+              error: "This schedule link has expired or is unavailable. Ask the organizer for a current link.",
+            });
+          }
+          return;
         }
-      } catch (reason) {
-        if (active)
-          setError(
-            reason instanceof Error ? reason.message : "Schedule unavailable.",
-          );
+        if (!response.ok) throw new Error("Schedule temporarily unavailable");
+        const schedule: PublicSchedule = await response.json();
+        if (!controller.signal.aborted) {
+          setState((current) => {
+            const sameEvent = current?.token === token ? current : null;
+            const prior = sameEvent?.schedule;
+            return {
+              token,
+              schedule,
+              previous:
+                prior && prior.revision !== schedule.revision
+                  ? prior
+                  : (sameEvent?.previous ?? null),
+            };
+          });
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setState((current) => ({
+            token,
+            schedule: current?.token === token ? current.schedule : null,
+            previous: current?.token === token ? current.previous : null,
+            error: "Couldn’t refresh the schedule. Please try again.",
+          }));
+        }
+      } finally {
+        pending = false;
       }
     };
     void refresh();
-    const timer = window.setInterval(() => {
-      void refresh();
-    }, 5000);
+    const timer = window.setInterval(refresh, 5000);
     return () => {
-      active = false;
+      controller.abort();
       window.clearInterval(timer);
     };
-  }, [token]);
+  }, [attempt, token]);
+
+  const current = state?.token === token ? state : null;
+  const schedule = current?.schedule;
+  const previous = new Map(
+    current?.previous?.sessions.map((session) => [session.id, session]),
+  );
+  const roomNames = new Map(
+    schedule?.rooms?.map((room) => [room.id, room.name]),
+  );
+  const zone =
+    schedule?.zone === "Asia/Kolkata" ? "India Standard Time" : schedule?.zone;
+  const retry = () => setAttempt((count) => count + 1);
 
   return (
-    <main className="attendee-shell">
-      <header className="attendee-header">
-        <Link className="brand" href="/">
-          <span className="mark">A</span>
-          <span>
-            AFTERSHOCK<small>ATTENDEE SCHEDULE</small>
-          </span>
+    <main className={styles.shell}>
+      <header className={styles.header}>
+        <Link className={styles.wordmark} href="/">
+          <svg className={styles.mark} viewBox="0 0 40 28" fill="none" stroke="currentColor" strokeWidth="4" aria-hidden="true">
+            <path d="M1 24H7L18 4L23 13M14 24L20 14L26 24H39M25 4L36 24" />
+          </svg>
+          Aftershock
         </Link>
-        <span className="mode-tag">PUBLIC VIEW</span>
+        <span>Attendee schedule</span>
       </header>
-      <section className="attendee-content">
-        <p className="eyebrow">
-          {schedule?.name ?? "EVENT SCHEDULE"} <span>·</span>{" "}
-          {schedule?.city ?? "EVENT VENUE"}
-        </p>
-        <h1>{schedule?.name ?? "Your schedule"}</h1>
-        <p className="attendee-date">
-          {schedule?.date ?? "EVENT DATE"} <span>·</span>{" "}
-          {schedule?.zone ?? "LOCAL TIME"}
-        </p>
-        {schedule ? (
-          <>
-            {error && <p role="alert">Offline · Last known schedule</p>}
-            <div className="published-note">
-              <span className="live-dot" /> PUBLISHED UPDATE{" "}
-              <span>REV {String(schedule.revision).padStart(2, "0")}</span>
+
+      <div className={styles.content}>
+        <section className={styles.title}>
+          <h1>{schedule?.name ?? "Event schedule"}</h1>
+          {schedule && (
+            <div className={styles.details}>
+              <time dateTime={schedule.date}>{schedule.date}</time>
+              {schedule.city && (
+                <span>
+                  <MapPin size={15} aria-hidden="true" />
+                  {schedule.city}
+                </span>
+              )}
             </div>
-            <ol className="agenda">
-              {[...schedule.sessions]
-                .sort((a, b) => a.start - b.start)
-                .map((session) => (
+          )}
+        </section>
+
+        {schedule ? (
+          <section className={styles.program} aria-labelledby="program-title">
+            <div className={styles.programHeader}>
+              <div>
+                <h2 id="program-title">Program</h2>
+                <p role="status" className={styles.version}>
+                  <span aria-hidden="true" />
+                  Published schedule · Revision {schedule.revision}
+                </p>
+              </div>
+              <a
+                className={styles.calendar}
+                href={`/api/v1/public/${encodeURIComponent(token)}/calendar.ics`}
+              >
+                <CalendarDays size={18} aria-hidden="true" /> Add to calendar
+              </a>
+            </div>
+            {current.error && (
+              <div className={styles.notice} role="status">
+                Showing the last available schedule.
+                <button type="button" onClick={retry}>
+                  <RefreshCw size={15} aria-hidden="true" /> Refresh
+                </button>
+              </div>
+            )}
+            {zone && <p className={styles.zone}>All times in {zone}</p>}
+            <ol className={styles.list}>
+              {[...schedule.sessions].sort((a, b) => a.start - b.start).map((session) => {
+                const prior = previous.get(session.id);
+                const moved = prior && prior.room !== session.room;
+                const rescheduled = prior && prior.start !== session.start;
+                const changeLabel = moved && rescheduled ? "Room and time changed" : moved ? "Room changed" : "Time changed";
+                return (
                   <li key={session.id}>
-                    <time>
-                      {format(session.start)}
-                      <small>
-                        – {format(session.start + session.duration)}
-                      </small>
-                    </time>
-                    <div>
-                      <h2>{session.name}</h2>
-                      <p>
-                        {schedule.rooms?.find(
-                          (room) => room.id === session.room,
-                        )?.name ?? session.room}{" "}
-                        <span>·</span>{" "}
-                        {session.id === "L"
-                          ? "LUNCH / ALL ATTENDEES"
-                          : "SESSION"}
-                      </p>
+                    <div className={styles.time}>
+                      <time dateTime={format(session.start)}>{format(session.start)}</time>
+                      <span>until {format(session.start + session.duration)}</span>
                     </div>
-                    <span className="agenda-marker" />
+                    <div>
+                      <h3>{session.name}</h3>
+                      <p><MapPin size={15} aria-hidden="true" />{roomNames.get(session.room) ?? session.room}</p>
+                    </div>
+                    {(moved || rescheduled) && <span className={styles.changed}>{changeLabel}</span>}
                   </li>
-                ))}
+                );
+              })}
             </ol>
-            <a
-              className="calendar-link"
-              href={`/api/v1/public/${encodeURIComponent(token)}/calendar.ics`}
-            >
-              ADD TO CALENDAR ↗
-            </a>
-          </>
+          </section>
         ) : (
-          <div className="attendee-error" role="status">
-            {error ||
+          <div className={styles.notice} role="status">
+            {current?.error ||
               (token
-                ? "Loading the latest published schedule…"
-                : "This link is missing its public schedule token.")}
+                ? "Loading schedule…"
+                : "Open the schedule link shared by your organizer.")}
+            {token && current?.error && (
+              <button type="button" onClick={retry}>
+                <RefreshCw size={15} aria-hidden="true" /> Try again
+              </button>
+            )}
           </div>
         )}
-      </section>
-      <footer className="attendee-footer">
-        AFTERSHOCK RESPONSE SYSTEM <span>PUBLIC SCHEDULE · IST</span>
-        <Link href="/">OPERATOR CONSOLE ↗</Link>
+      </div>
+
+      <footer className={styles.footer}>
+        <Link href="/">Organizer console <ArrowUpRight size={15} aria-hidden="true" /></Link>
       </footer>
     </main>
   );

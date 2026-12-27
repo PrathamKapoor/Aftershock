@@ -14,7 +14,6 @@ import {
   MapPin,
   Upload,
   CalendarDays,
-  Radio,
   Waypoints,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -109,9 +108,20 @@ type State = {
   recommended?: string | null;
   agent?: {
     incident?: string;
-    observations?: { id: string; tool: string; summary: string }[];
+    observations?: {
+      id: string;
+      tool: string;
+      summary: string;
+      plans?: { id: string; score?: number[] }[];
+    }[];
     next_action?: string;
-    budget?: { requests?: number; request_limit?: number };
+    budget?: {
+      requests?: number;
+      request_limit?: number;
+      model_turns?: number;
+      simulations?: number;
+      maximum?: number;
+    };
     reason?: string;
   };
   event_version?: number;
@@ -189,6 +199,7 @@ export default function Home() {
   const [temporary, setTemporary] = useState(false);
   const [extra, setExtra] = useState(false);
   const [liveAvailable, setLiveAvailable] = useState(false);
+  const [configuredModel, setConfiguredModel] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [incidentText, setIncidentText] = useState(
@@ -199,6 +210,7 @@ export default function Home() {
     "proposed",
   );
   const [starting, setStarting] = useState(true);
+  const [heroRevealed, setHeroRevealed] = useState(false);
 
   const [dirty, edit] = useState(false);
   const [choice, pick] = useState("");
@@ -211,15 +223,26 @@ export default function Home() {
   const [both, closeBoth] = useState(true);
   const [customFaultChoice, setCustomFaultChoice] = useState("");
   useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setHeroRevealed(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
     let active = true;
     void (async () => {
       try {
-        const config = await json<{ live: boolean; temporary?: boolean }>(
+        const config = await json<{
+          live: boolean;
+          temporary?: boolean;
+          model?: string | null;
+        }>(
           "/api/v1/config",
         );
         if (active) {
           setLiveAvailable(config.live);
+          toggle(config.live);
           setTemporary(!!config.temporary);
+          setConfiguredModel(config.model ?? null);
         }
       } catch {
         if (active) setLiveAvailable(false);
@@ -708,7 +731,9 @@ export default function Home() {
             ? "Verification failed"
             : "Event schedule";
   const mainAction = busy
-    ? "Working…"
+    ? useText && liveAvailable
+      ? "Investigating…"
+      : "Finding repairs…"
     : paused
       ? "Replan with closures"
       : simulation && target
@@ -719,7 +744,9 @@ export default function Home() {
             : `Move ${targetLabel} to ${target.room} · ${time(target.start)}`
           : verified || status === "failed"
             ? "Check again"
-            : "Find repairs";
+            : useText && liveAvailable
+              ? "Investigate incident"
+              : "Find repairs";
   const subtitle = paused
     ? "Redirect recorded. " +
       (target ? rooms[target.room] + " at " + time(target.start) : "The room") +
@@ -732,7 +759,7 @@ export default function Home() {
         ? "No changes published. All completed actions remain in place."
         : verified
           ? "Attendee schedule, calendar and sandbox records match."
-          : `Report a room closure to find a new schedule for ${event.name}.`;
+          : "Report a closure, review the repair, then approve it. Attendee records change only after approval.";
   const eventRooms = event.rooms;
   const primarySession = event.sessions[0];
   const lateOpening = event.rooms.find(
@@ -901,18 +928,50 @@ export default function Home() {
         <section className="intro">
           <div className="titles">
             <div className="eyeline">
-              <span />
-              {event.name} &nbsp; / &nbsp; {event.city}
+              <span>Event schedule</span>
+              <span className="hero-event">{event.name} · {event.city}</span>
             </div>
-            <h1 aria-live="polite">{headline}</h1>
-            <p>{subtitle}</p>
+            <h1 aria-live="polite">
+              {headline === "Event schedule"
+                ? "Keep the event moving when the plan changes."
+                : headline}
+            </h1>
+            <p>
+              {headline === "Event schedule"
+                ? "Describe the disruption, review a safe repair, then approve the change before attendees see it."
+                : subtitle}
+            </p>
           </div>
-          <div className="mode">
-            <Radio />
-            {useText ? "AI input" : "Manual mode"}{" "}
-            <span>
-              {temporary ? "Temporary instance" : "Sandbox"} · Rev {revision}
-            </span>
+          <div className="hero-side">
+            <div className="hero-flow-wrap" data-revealed={heroRevealed}>
+              <div className="hero-flow" aria-label="Recovery process">
+                <div><span>01</span><b>Report</b></div>
+                <i aria-hidden="true" />
+                <div><span>02</span><b>Review</b></div>
+                <i aria-hidden="true" />
+                <div><span>03</span><b>Approve</b></div>
+              </div>
+            </div>
+            <div className="mode" data-live={shown.mode === "live"}>
+              <span className="mode-light" aria-hidden="true" />
+              <span className="mode-copy">
+                <b>
+                  {shown.mode === "live"
+                    ? "Live AI investigation"
+                    : liveAvailable
+                      ? "Live model configured"
+                      : "Manual repair mode"}
+                </b>
+                <small>
+                  {configuredModel
+                    ? configuredModel
+                    : temporary
+                      ? "Temporary rehearsal"
+                      : "Approval before publication"}
+                  {" · "}Revision {revision}
+                </small>
+              </span>
+            </div>
           </div>
         </section>
         <section
@@ -961,7 +1020,7 @@ export default function Home() {
           ) : (
             <>
               <div className="notice">
-                <TriangleAlert /> {useText ? "Incident note" : "Room closure"}
+                <TriangleAlert /> {useText ? "What changed?" : "Room closure"}
               </div>
               {useText ? (
                 <input
@@ -1008,7 +1067,7 @@ export default function Home() {
                     toggle(!useText);
                   }}
                 >
-                  {useText ? "Manual" : "Use AI note"}
+                  {useText ? "Use structured fields" : "Describe incident"}
                 </button>
               )}
               {!useText && (
@@ -1406,9 +1465,16 @@ export default function Home() {
                         {p.changes.length === 1 ? "move" : "moves"} ·{" "}
                         {p.score[1]} seats · {p.score[2]} min · ₹
                         {p.score[3] / 100}{" "}
-                        {p.id === shown.recommended &&
-                          (shown.mode === "live" ? "· AI pick" : "· Best fit")}
                       </span>
+                      {p.id === plan.id ? (
+                        <small className="choice-selection">
+                          Selected{p.id === shown.recommended ? " · recommended" : ""}
+                        </small>
+                      ) : p.id === shown.recommended ? (
+                        <small className="choice-selection">
+                          {shown.mode === "live" ? "AI recommended" : "Best fit"}
+                        </small>
+                      ) : null}
                       <small>
                         {other ? (
                           <>
@@ -1531,15 +1597,22 @@ export default function Home() {
               </div>
             )}
             {!!receipts.length && (
-              <div className="receipts" aria-label="Retained approval receipts">
-                {receipts.map((receipt, index) => (
-                  <div key={`${receipt.key}-${index}`}>
-                    <Check />
-                    <b>{receipt.key}</b>
-                    <span>{receipt.detail}</span>
-                  </div>
-                ))}
-              </div>
+              <section
+                className="receipt-panel"
+                aria-labelledby="receipt-heading"
+              >
+                <h3 id="receipt-heading">Recovery receipts</h3>
+                <p>Recorded effects from this run</p>
+                <div className="receipts">
+                  {receipts.map((receipt, index) => (
+                    <div key={`${receipt.key}-${index}`}>
+                      <Check />
+                      <b>{receipt.key}</b>
+                      <span>{receipt.detail}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
             )}
             {ready && !simulation && redirectNeeded && !redirected && (
               <label className="pause">
@@ -1585,7 +1658,10 @@ export default function Home() {
         )}
         {shown.mode === "live" && shown.agent && (
           <section className="agent-notes">
-            <div className="railhead">READ-ONLY INVESTIGATION</div>
+            <div className="railhead">LIVE NVIDIA INVESTIGATION</div>
+            {configuredModel && (
+              <p className="provider-model">Configured model: {configuredModel}</p>
+            )}
             <h2>{shown.agent.incident || "Incident evidence"}</h2>
             {shown.agent.next_action && (
               <p>
@@ -1603,12 +1679,27 @@ export default function Home() {
                 {shown.agent.budget.request_limit}
               </p>
             )}
+            {shown.agent.budget?.model_turns !== undefined && (
+              <p>
+                <b>Model turns:</b> {shown.agent.budget.model_turns}
+              </p>
+            )}
             {!!shown.agent.observations?.length && (
-              <ol>
+              <ol aria-label="Actual investigation tool observations">
                 {shown.agent.observations.map((observation) => (
                   <li key={observation.id}>
                     <b>{observation.tool}</b>
-                    <span>{observation.summary}</span>
+                    <span>
+                      {observation.summary}
+                      {!!observation.plans?.length && (
+                        <span className="observed-plans">
+                          {" "}
+                          Observed plan IDs: {observation.plans
+                            .map((plan) => plan.id)
+                            .join(", ")}
+                        </span>
+                      )}
+                    </span>
                   </li>
                 ))}
               </ol>

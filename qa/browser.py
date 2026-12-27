@@ -38,7 +38,9 @@ def run(browser, width, height):
         page.screenshot(path=OUT / f"{width}-{name}.png", full_page=True)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), name
 
-    expect(page.get_by_text("Event schedule", exact=True)).to_be_visible()
+    expect(
+        page.get_by_role("heading", name="Keep the event moving when the plan changes.")
+    ).to_be_visible()
     page.keyboard.press("Tab")
     assert page.evaluate('document.activeElement.matches(":focus-visible")')
     snap("normal")
@@ -68,10 +70,13 @@ def run(browser, width, height):
     expect(page.get_by_text("Redirect saved", exact=False)).to_be_visible()
     snap("replacement")
     button("Move keynote to B · 10:00").click()
-    expect(page.get_by_text("Internal schedule checks passed", exact=True)).to_be_visible()
+    expect(
+        page.get_by_text("Internal schedule checks passed", exact=True)
+    ).to_be_visible()
     expect(page.get_by_text("Passed", exact=True)).to_have_count(7)
     snap("verified")
     expect(guest.get_by_text("Seminar C", exact=False)).to_be_visible(timeout=9000)
+    expect(guest.get_by_text("Room changed", exact=True)).to_have_count(2)
     expect(guest.get_by_text("Hall D", exact=False)).to_have_count(0)
     assert guest.evaluate("document.documentElement.scrollWidth<=innerWidth")
     guest.screenshot(path=OUT / f"{width}-guest.png", full_page=True)
@@ -80,7 +85,9 @@ def run(browser, width, height):
     snap("blocked")
     page.once("dialog", lambda d: d.accept())
     button("Reset").click()
-    expect(page.get_by_text("Event schedule", exact=True)).to_be_visible()
+    expect(
+        page.get_by_role("heading", name="Keep the event moving when the plan changes.")
+    ).to_be_visible()
     assert not errors, errors
     print(width, "pass", flush=True)
     page.context.close()

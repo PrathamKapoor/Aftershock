@@ -26,6 +26,8 @@ The demo starts at a fictional conference in Mumbai. Halfway through executing a
 | ![Organizer comparing proposed room and time changes](docs/comparison.png) | ![Attendee schedule showing the published locations and calendar download](docs/attendee.png) |
 | Compare changed sessions, displaced minutes, affected seats, and room cost. | Open the public schedule without an organizer session and download the current calendar. |
 
+[Mobile console](docs/console-mobile.png) · [Mobile attendee schedule](docs/attendee-mobile.png)
+
 ## What it does
 
 - **Find feasible alternatives.** Account for capacity, AV, room hours, shared people and resources, pinned sessions, and budget. Compare options by disruption, time, or cost.
@@ -58,7 +60,7 @@ The bounded investigation path can read the schedule, inspect commitments, and s
 
 | Layer | Stack |
 | --- | --- |
-| Organizer and attendee UI | Next.js, React, TypeScript, Tailwind CSS, Lucide |
+| Organizer and attendee UI | Next.js, React, TypeScript, Tailwind CSS, Lucide, React Bits motion pattern |
 | API and planner | Python 3.12, FastAPI, Pydantic, bounded constraint search |
 | Persistence | Neon PostgreSQL in production, SQLite locally, Psycopg |
 | Optional investigation | Thinking Machines Inkling 2 Small via NVIDIA |
