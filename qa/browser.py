@@ -40,7 +40,7 @@ def landing(browser):
     page.goto(BASE + "/")
     expect(
         page.get_by_role(
-            "heading", name="Recover an event when the schedule breaks.", exact=True
+            "heading", name="Recovery that survives disruption.", exact=True
         )
     ).to_be_visible()
     canvas = page.locator("canvas").first
