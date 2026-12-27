@@ -1,5 +1,7 @@
 # Aftershock · release candidate
 
+The dedicated landing page and the organizer workbench are separate routes. The landing page creates no recovery run. Open `/workbench/` for the organizer and retain `/attendee/?token=…` links for guests. The production runtime uses the existing Neon PostgreSQL integration. The notes below are historical checkpoints. The dedicated NVIDIA credential remains necessary for live verification.
+
 ## 1. Current Phase
 Feature freeze on 27 December 2026. Build cutoff 18:32:50 IST and submission deadline 20:00 IST.
 ## 2. Work Completed

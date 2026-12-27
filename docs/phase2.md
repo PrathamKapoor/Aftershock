@@ -1,6 +1,6 @@
 # Release evidence · 27 December 2026
 
-**Local release candidate.** Public hosting, remote CI and live NVIDIA tool execution remain unverified. The demonstration uses synthetic events and manual input. The deterministic recovery engine runs for every input path.
+**Historical benchmark and implementation evidence.** The public release runs on Vercel with PostgreSQL. GitHub CI and independent attendee access were verified before the design overhaul. Live NVIDIA tool execution still requires a provider credential. The demo uses synthetic events and structured input. The deterministic recovery engine runs for every input path. [Current application](https://aftershock-harbour.vercel.app/) · [GitHub Actions](https://github.com/PrathamKapoor/Aftershock/actions)
 
 ## What was measured
 

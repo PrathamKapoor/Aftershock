@@ -2,7 +2,7 @@
 
 **Category** · AI agents for event operations
 
-**Public demo** · [Aftershock](https://aftershock-harbour.vercel.app/)
+**Public demo** · [Aftershock](https://aftershock-harbour.vercel.app/) · [Recovery workbench](https://aftershock-harbour.vercel.app/workbench/?demo=1)
 
 **Source** · [GitHub](https://github.com/PrathamKapoor/Aftershock)
 
@@ -22,13 +22,13 @@ The deterministic engine matched exhaustive enumeration in all 108 completed cas
 
 ## Stack
 
-Next.js, React, TypeScript, Tailwind CSS, FastAPI, Pydantic, Neon PostgreSQL, SQLite, NVIDIA Inkling 2 Small, iCalendar, pytest, Playwright, GitHub Actions, and Vercel.
+Next.js static export, React, TypeScript, HTML5 Canvas, Base UI, FastAPI, Pydantic, Neon PostgreSQL, SQLite, NVIDIA Inkling 2 Small, iCalendar, pytest, Playwright, GitHub Actions, and Vercel.
 
 ## Walkthrough outline
 
 | Time | What to show |
 | --- | --- |
-| 0:00–0:30 | Closure and the event constraints that make it consequential |
+| 0:00–0:30 | Animated landing illustration, then the real closure and the event constraints that make it consequential |
 | 0:30–0:52 | Compare the cost of protecting the keynote start time with moving one session |
 | 0:52–1:18 | Pause after redirect, reload, and show the saved receipt |
 | 1:18–1:42 | Introduce the second closure, explain stale approval, and show the replacement |

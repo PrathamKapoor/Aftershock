@@ -1,6 +1,6 @@
 # Run a different event
 
-Start with the console's **Events** button or the event editor below the timeline. Select **Load Tidal example**, change the name and Reef capacity, then choose **Preview JSON**. Inspect the normalized document and choose **Confirm and create new run**. Copy the new attendee link. Reset restores the imported original and clears sandbox actions in that run.
+Start in the [workbench](https://aftershock-harbour.vercel.app/workbench/) with **Events** or the event editor below the timeline. Select **Load Tidal example**, change the name and Reef capacity, then choose **Preview JSON**. Inspect the normalized document and choose **Confirm and create new run**. Copy the new attendee link. Reset restores the imported original and clears sandbox actions in that run.
 
 ## A reproducible comparison
 
