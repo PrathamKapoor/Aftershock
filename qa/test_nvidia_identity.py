@@ -8,18 +8,15 @@ from service import intake
 
 
 @pytest.mark.parametrize(
-    "enabled,returned,expected",
+    "returned,expected",
     [
-        ("0", intake._MODEL, "exact"),
-        ("0", intake._OBSERVED_ALIAS, "mismatch"),
-        ("1", intake._OBSERVED_ALIAS, "accepted_observed_alias"),
-        ("1", None, "missing"),
-        ("1", "private/" + intake._MODEL, "mismatch"),
-        ("1", intake._OBSERVED_ALIAS + "-other", "mismatch"),
+        (intake._MODEL, "exact"),
+        ("other/model", "mismatch"),
+        (None, "missing"),
+        ("private/" + intake._MODEL, "mismatch"),
     ],
 )
-def test_identity_in_diagnostic_and_adapter(monkeypatch, enabled, returned, expected):
-    monkeypatch.setenv(intake._ALIAS_ENV, enabled)
+def test_identity_in_diagnostic_and_adapter(monkeypatch, returned, expected):
     monkeypatch.setenv("AFTERSHOCK_API_KEY", "synthetic")
     monkeypatch.setattr(intake, "_calls", 0)
     payload = {"model": intake._MODEL}
@@ -35,12 +32,9 @@ def test_identity_in_diagnostic_and_adapter(monkeypatch, enabled, returned, expe
 
     monkeypatch.setattr(httpx.Client, "post", fake_post)
     assert metadata(data, 200, payload, "synthetic")["model_identity"] == expected
-    if expected in ("exact", "accepted_observed_alias"):
+    if expected == "exact":
         assert intake._post(payload, 4) == data
     else:
         with pytest.raises(RuntimeError, match="Unexpected model identity"):
             intake._post(payload, 4)
-    assert intake.model_identity("unrelated", returned) not in (
-        "exact",
-        "accepted_observed_alias",
-    )
+    assert intake.model_identity("unrelated", returned) != "exact"

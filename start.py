@@ -5,6 +5,7 @@ import getpass
 import os
 import subprocess
 import sys
+import warnings
 from pathlib import Path
 
 
@@ -26,20 +27,21 @@ def main():
         os.environ.update(
             AFTERSHOCK_LIVE="1",
             AFTERSHOCK_BASE_URL=intake._BASE,
-            AFTERSHOCK_MODEL=intake._MODEL,
+            AFTERSHOCK_MODEL=os.getenv("AFTERSHOCK_MODEL", intake._MODEL),
         )
         if not os.getenv("AFTERSHOCK_API_KEY", "").strip():
             if not sys.stdin.isatty():
                 raise SystemExit(
                     "Use a local terminal or set AFTERSHOCK_API_KEY on the server."
                 )
-            os.environ["AFTERSHOCK_API_KEY"] = getpass.getpass(
-                "Dedicated NVIDIA application key (hidden): "
-            ).strip()
-        if os.getenv(intake._ALIAS_ENV) == "1":
-            print(
-                "Observed NVIDIA serving alias is enabled for this launch.", flush=True
-            )
+            try:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("error", getpass.GetPassWarning)
+                    os.environ["AFTERSHOCK_API_KEY"] = getpass.getpass(
+                        "Dedicated NVIDIA application key (hidden): "
+                    ).strip()
+            except (getpass.GetPassWarning, EOFError, KeyboardInterrupt):
+                raise SystemExit("Masked key entry unavailable or canceled.") from None
         check = subprocess.run([sys.executable, "-m", "qa.live", "--send"], check=False)
         if check.returncode:
             raise SystemExit(

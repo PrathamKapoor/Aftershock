@@ -10,6 +10,8 @@ from service import intake
 
 
 def tool(action, **args):
+    if action in ("lookup_schedule", "inspect_commitments") and not args:
+        args = {"scope": "current_event"}
     return {
         "tool_calls": [
             dict(

@@ -27,3 +27,5 @@ public/_next/
 *.wav
 
 /public/
+
+.vercel

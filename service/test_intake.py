@@ -21,7 +21,10 @@ TOOL = {
         {
             "id": "tool1",
             "type": "function",
-            "function": {"name": "lookup_schedule", "arguments": "{}"},
+            "function": {
+                "name": "lookup_schedule",
+                "arguments": '{"scope":"current_event"}',
+            },
         }
     ],
 }
@@ -174,7 +177,7 @@ def test_timeout_and_remote_error_are_safe(monkeypatch):
 
     monkeypatch.setattr(intake.httpx, "Client", Slow)
     with pytest.raises(RuntimeError, match="timed out"):
-        intake._post({}, 0.01)
+        intake._post({"model": intake._MODEL}, 0.01)
 
 
 def test_process_quota(monkeypatch):
@@ -219,3 +222,59 @@ def test_bad_provider_message(monkeypatch):
     mock_http(monkeypatch, [None])
     with pytest.raises(ValueError):
         intake.interpret(TEXT, EVENT)
+
+
+def test_inkling_profile_and_scope_are_strict(monkeypatch):
+    monkeypatch.delenv("AFTERSHOCK_MODEL", raising=False)
+    assert intake.selected_model() == "thinkingmachines/inkling-2-small"
+    assert intake.request_options() == {
+        "reasoning_effort": "low",
+        "parallel_tool_calls": False,
+        "stream": False,
+        "max_tokens": 1024,
+    }
+    assert intake.model_identity(intake._MODEL, "other/model") == "mismatch"
+    assert all(t["function"]["strict"] for t in intake._TOOLS)
+    bad = copy.deepcopy(TOOL)
+    bad["tool_calls"][0]["function"]["arguments"] = '{"scope":"other"}'
+    mock_http(monkeypatch, [bad])
+    with pytest.raises(ValueError):
+        intake.interpret(TEXT, EVENT)
+
+
+def test_outgoing_model_gate(monkeypatch):
+    monkeypatch.setenv("AFTERSHOCK_MODEL", "legacy/model")
+    with pytest.raises(RuntimeError, match="outgoing model"):
+        intake._post({"model": "legacy/model"}, 4)
+
+
+def test_json_protocol_roundtrip(monkeypatch):
+    monkeypatch.setenv("AFTERSHOCK_PROTOCOL", "json")
+    responses = iter(
+        [
+            {"tool": "lookup_schedule", "arguments": {"scope": "current_event"}},
+            {
+                "final": {
+                    "closures": [
+                        {
+                            "room": "A",
+                            "start": 600,
+                            "end": 840,
+                            "room_evidence": "Auditorium A",
+                            "time_evidence": "10 to 2",
+                        }
+                    ]
+                }
+            },
+        ]
+    )
+
+    def post(payload, remaining):
+        assert payload["response_format"] == {"type": "json_object"}
+        assert "tools" not in payload
+        return {"choices": [{"message": {"content": json.dumps(next(responses))}}]}
+
+    monkeypatch.setattr(intake, "_post", post)
+    monkeypatch.setattr(intake, "configured", lambda: True)
+    closures, _ = intake.interpret(TEXT, EVENT)
+    assert closures == [{"room": "A", "start": 600, "end": 840}]

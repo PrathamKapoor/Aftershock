@@ -2,7 +2,7 @@
 
 When an auditorium closes, fixing a spreadsheet is only the first step. An organizer also needs to know whether the volunteer at the door, the public schedule and the downloadable calendar agree. Aftershock lets an organizer rehearse that recovery at Harbour Summit, a fictional campus event in Mumbai.
 
-**Local sandbox.** Structured input is available without credentials. Live text interpretation has only been tested with a simulated provider. All reservations, volunteer assignments and queued notices are local records. No guest messages are sent.
+**Try the public demo.** Open the [Aftershock organizer console](https://aftershock-harbour.vercel.app/). The hosted demo persists organizer runs and public schedules in PostgreSQL. Structured input works without credentials. Reservations, volunteer assignments and queued notices are sandbox records. No guest messages are sent.
 
 ![Choosing Hall D while keeping the workshop in place](docs/comparison.png)
 
@@ -59,12 +59,14 @@ Open [the local console](http://127.0.0.1:8766/). The app creates its SQLite tab
 ```mermaid
 flowchart LR
     Input[Closure form or CSV] --> API[FastAPI]
-    Note[Optional incident note] --> Tools[Read-only model tools]
-    Tools --> API
+    Note[Optional incident note] --> Agent[Inkling investigator]
+    Agent --> Tools[Read schedule, commitments and simulations]
+    Tools --> Agent
+    Agent --> API
     API --> Solver[Bounded search]
     Solver --> Preview[Compare proposed changes]
     Preview --> Approval[Organizer approval]
-    Approval --> Store[SQLite effects and receipts]
+    Approval --> Store[PostgreSQL in production, SQLite locally]
     Store --> Pause[Optional reservation pause]
     Pause --> API
     Store --> Public[Public schedule and calendar]
@@ -102,21 +104,22 @@ For an existing compatible browser, set `CHROMIUM_PATH` to its executable and om
 
 ## Optional backend and hosting
 
-The preferred target is Vercel. Import the repository root as a [FastAPI project](https://vercel.com/docs/frameworks/backend/fastapi) on a free plan with Node 24. The entrypoint in pyproject.toml selects main:app. The build in vercel.json checks and generates the Next.js export. FastAPI mounts that export at the root after declaring the API routes. The hosted manual demo responds at https://aftershock-harbour.vercel.app/. Check /healthz for health and /readyz for SQLite readiness.
+The preferred target is Vercel. Import the repository root as a [FastAPI project](https://vercel.com/docs/frameworks/backend/fastapi) with Node 24. The entry point in `pyproject.toml` selects `main:app`. The build in `vercel.json` checks and generates the Next.js export. FastAPI mounts that export at the root after declaring the API routes. Check `/healthz` for process health and `/readyz` for storage readiness.
 
-**Shared production storage.** The Vercel entry point requires PostgreSQL. In Neon, create an Aftershock project on the free plan and copy its pooled connection string. In the Vercel project under Settings ? Environment Variables, add it as sensitive `AFTERSHOCK_DATABASE_URL` for Production, then deploy. Verify `/readyz` reports `storage: postgresql`. A missing or unreachable database returns 503. Local development still uses SQLite. Existing temporary-host runs need to be recreated after switching storage.
+**Shared production storage.** The Vercel entry point requires PostgreSQL. Connect a pooled Neon database as `AFTERSHOCK_DATABASE_URL` in the Vercel Production environment and deploy. The public `/readyz` reports `storage: postgresql`. A missing or unreachable database returns 503. Local development uses SQLite. Existing temporary-host runs need to be recreated after switching storage.
 
 Run `python -m qa.production_smoke https://aftershock-harbour.vercel.app` from a network-enabled terminal with Playwright Chromium installed. This creates two synthetic organizer sessions and checks the published attendee link from separate guest contexts, retries after a delay, and validates downloaded calendar fields. With a second accessible deployment on the same database, add `--reader-url https://<second-deployment>` to test cross-deployment HTTP reads. The operator's seven checks cover the database and in-process HTTP. The smoke test separately verifies external HTTP and browser rendering.
 
 
-For live investigation obtain a separate [application key](https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b). Set the following under Vercel Project Settings → Environment Variables for the backend, then redeploy. For local use start the masked launcher above. A running process will not inherit values from another terminal.
+For live investigation obtain a separate [application key](https://build.nvidia.com/thinkingmachines/inkling-2-small). Set the following under Vercel Project Settings → Environment Variables for the backend, then redeploy. For local use start the masked launcher above. A running process will not inherit values from another terminal.
 
 | Variable | Value |
 |---|---|
 | AFTERSHOCK_API_KEY | Dedicated secret, never a client variable |
 | AFTERSHOCK_LIVE | 1 |
 | AFTERSHOCK_BASE_URL | https://integrate.api.nvidia.com/v1 |
-| AFTERSHOCK_MODEL | nvidia/nemotron-3.5-super-vl-120b-a12b |
+| AFTERSHOCK_MODEL | thinkingmachines/inkling-2-small (default) |
+| AFTERSHOCK_PROTOCOL | `native` by default. Use `json` for the structured action protocol if native tools fail verification. |
 
 No dotenv file loads automatically. Confirm included usage before enabling the endpoint. Run `python -m qa.live` for a no-send check. The launcher already runs the opt-in probe, so do not run a second probe for the same launch. The guard limits one process to 30 provider requests. A public deployment can have multiple processes. Keep hosted live mode off without provider-level spending controls.
 
@@ -125,10 +128,8 @@ No dotenv file loads automatically. Confirm included usage before enabling the e
 One IST day, up to eight rooms, twelve sessions, six movable sessions and eight candidate starts. Schedules use synthetic data. No ticketing integration, production accounts or external delivery. Runs expire after seven days. Old rows are not automatically purged. Keep attendee links private to the trial. See [provenance](THIRD_PARTY.md), [judge questions](docs/faq.md) and [the public view](docs/attendee.png).
 ## Diagnose NVIDIA from Windows
 
-After installing the Python dependencies, run `.\Diagnose-NVIDIA.cmd` in an interactive PowerShell. Enter the dedicated application key at the masked prompt. The diagnostic sends up to eleven small synthetic requests to the pinned NVIDIA endpoint and stops at the first failure. Its JSON reports status, latency, model IDs, finish reason, token counts, and tool argument validity. It excludes raw responses and reasoning text.
+After installing the Python dependencies, run `.\Diagnose-NVIDIA.cmd`. It reads `AFTERSHOCK_API_KEY` from the current process and falls back to masked entry in an interactive terminal. The diagnostic checks the outgoing Inkling model at Stage A and reports status, latency, model IDs, finish reason, token counts and tool argument validity. It excludes credentials, raw responses and reasoning text.
 
-A through D test plain text, JSON, a single tool call and tool continuation. E and F test Aftershock's grounded incident and objective-dependent recommendation. `--through C` stops after the tool call. After a supported configuration issue has been identified, `--tool-choice auto` or `--reasoning-effort none` can isolate that setting in a separate run. Confirm available included quota before running a probe.
+A through D test plain text, JSON, a model-selected read and observation continuation. E and F test a grounded incident and an objective-dependent recommendation. Use `--through A` to verify the provider and exact model identity with a single request. Confirm available included quota before running a probe. See [NVIDIA's Inkling API reference](https://build.nvidia.com/thinkingmachines/inkling-2-small/apireference).
 
-### NVIDIA response alias
-
-Some requests to the documented VL endpoint have returned `private/nvidia/nemotron-3.5-super-120b-a12b`. Set `AFTERSHOCK_ACCEPT_NVIDIA_ALIAS=1` in the same PowerShell or the Vercel backend environment only when opting into that observed identifier. Run `.\Diagnose-NVIDIA.cmd` after setting it. The outgoing endpoint and model stay pinned. Missing IDs and other aliases fail. The diagnostic distinguishes `exact` and `accepted_observed_alias`.
+The diagnostic can switch to the structured JSON action protocol when the provider rejects native tool selection or continuation. Use `--protocol json` to select it explicitly. The app uses the same allowlisted tools and argument validation for either protocol. After A–F passes, `python -m qa.live_cases --send` checks a baseline incident, an unfamiliar renamed room in the Tidal event and an ambiguous incident.

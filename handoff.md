@@ -32,4 +32,4 @@ The local launcher reached NVIDIA but stopped at its first response. Run Diagnos
 The Vercel production alias https://aftershock-harbour.vercel.app/ serves the organizer and attendee HTML. Health and readiness returned 200. The full public browser recovery has yet to be verified. GitHub push and live canary evidence remain pending.
 
 ### Production attendee correction
-Use the shared PostgreSQL configuration and run the external production smoke before closing the incident. Earlier production uses temporary SQLite and can lose attendee links. Live diagnosis has an opt-in exact observed alias. Rerun the diagnostic through F in a network-enabled terminal.
+The public production readiness endpoint reported PostgreSQL. The external smoke confirmed repeated guest reads, attendee reload, cookie isolation and calendar download. The NVIDIA path is pinned to Inkling 2 Small. Run the diagnostic through F from the process that holds the dedicated application key, then run the distinct-incident checks. Provider evidence is pending.

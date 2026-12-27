@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -48,10 +49,8 @@ def exercise(browser, width):
     source = page.evaluate("(k)=>sessionStorage.getItem(k)", session)
     page.locator("summary").filter(has_text="Event editor").click()
     btn("Load Tidal example").click()
-    page.wait_for_function(
-        "document.querySelector('#event-json').value.includes('Pier')"
-    )
     field = page.locator("#event-json")
+    expect(field).to_have_value(re.compile("Pier"))
     event = json.loads(field.input_value())
     event.update(name="Shoreline Forum", date="2027-02-14", id="shoreline")
     event["rooms"][1]["name"] = "North terrace"

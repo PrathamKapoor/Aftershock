@@ -8,11 +8,13 @@ import time
 import engine
 
 from . import _digest, intake
+from .tool_arguments import MISSING, parse_tool_arguments, validate_simulate
 
 _OBJECTIVES = ("fewest", "time", "cost")
 _TOOL = {
     "type": "function",
     "function": {
+        "strict": True,
         "name": "simulate",
         "description": "Simulate verified room closures using an objective; no actions are executed.",
         "parameters": {
@@ -94,14 +96,14 @@ def _investigate(text, state, emit):
             if remaining <= 0:
                 raise RuntimeError("Live investigation timed out.")
             payload = {
-                "model": intake._MODEL,
+                "model": intake.selected_model(),
                 "messages": messages,
                 "tools": [_TOOL],
                 "tool_choice": "required" if not results else "auto",
                 "temperature": 0,
-                "max_tokens": 500,
+                **intake.request_options(),
             }
-            data = intake._post(payload, remaining)
+            data = intake.protocol_post(payload, remaining)
             message = data["choices"][0]["message"]
             if not isinstance(message, dict):
                 raise RuntimeError("Live investigation returned an invalid response.")
@@ -113,15 +115,12 @@ def _investigate(text, state, emit):
                     )
                 call = calls[0]
                 function = call["function"]
-                args = json.loads(function["arguments"])
-                if (
-                    function["name"] != "simulate"
-                    or not isinstance(args, dict)
-                    or set(args) != {"objective"}
-                    or args["objective"] not in _OBJECTIVES
+                parsed = parse_tool_arguments(function.get("arguments", MISSING))
+                if function["name"] != "simulate" or not validate_simulate(
+                    parsed, _OBJECTIVES
                 ):
                     raise ValueError("Please choose a valid simulation objective.")
-                objective = args["objective"]
+                objective = parsed.value["objective"]
                 if objective in results:
                     raise ValueError(
                         "The same simulation was requested twice; please retry."

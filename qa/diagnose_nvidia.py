@@ -3,6 +3,7 @@
 import argparse
 import getpass
 import json
+import os
 import re
 import sys
 import time
@@ -11,6 +12,11 @@ from unittest.mock import patch
 
 from event_io import example
 from service import agent, intake
+from service.tool_arguments import (
+    MISSING,
+    parse_tool_arguments,
+    validate_simulate,
+)
 
 
 def identifier(value):
@@ -22,19 +28,27 @@ def identifier(value):
 
 
 def arguments(call, name):
-    try:
-        args = json.loads(call["function"]["arguments"])
-        if name in ("lookup_schedule", "inspect_commitments"):
-            return args == {}
-        if name == "simulate":
-            return (
-                isinstance(args, dict)
-                and set(args) == {"objective"}
-                and args["objective"] in agent._OBJECTIVES
-            )
-    except (KeyError, TypeError, ValueError):
-        pass
-    return False
+    function = call.get("function") if isinstance(call, dict) else None
+    raw = function.get("arguments", MISSING) if isinstance(function, dict) else MISSING
+    parsed = parse_tool_arguments(raw)
+    if name in ("lookup_schedule", "inspect_commitments"):
+        valid = parsed.valid and parsed.value == {"scope": "current_event"}
+    elif name == "simulate":
+        valid = validate_simulate(parsed, agent._OBJECTIVES)
+    else:
+        valid = False
+    return {
+        "valid": valid,
+        "type": parsed.raw_type,
+        "missing": parsed.missing,
+        "null": parsed.null,
+        "blank": parsed.blank,
+        "decoded": parsed.decoded_ok,
+        "decoded_type": parsed.decoded_type,
+        "field_count": parsed.field_count,
+        "double_encoded": parsed.double_encoded,
+        "category": parsed.category if not valid else "",
+    }
 
 
 def metadata(data, status, payload, key):
@@ -111,7 +125,22 @@ def metadata(data, status, payload, key):
             if name in ("lookup_schedule", "inspect_commitments", "simulate")
             else "[unrecognized]"
         )
-        reported.append({"name": safe_name, "arguments_valid": arguments(call, name)})
+        info = arguments(call, name)
+        reported.append(
+            {
+                "name": safe_name,
+                "arguments_valid": info["valid"],
+                "arguments_type": info["type"],
+                "arguments_missing": info["missing"],
+                "arguments_null": info["null"],
+                "arguments_blank": info["blank"],
+                "arguments_decoded": info["decoded"],
+                "arguments_decoded_type": info["decoded_type"],
+                "arguments_field_count": info["field_count"],
+                "arguments_double_encoded": info["double_encoded"],
+                "arguments_category": info["category"],
+            }
+        )
     result = dict(
         http_status=status,
         category=category,
@@ -151,7 +180,7 @@ def metadata(data, status, payload, key):
     return result
 
 
-def run(key, through, choice, effort):
+def run(key, through, choice, effort, protocol="native"):
     stage = "A"
     last = {}
     count = 0
@@ -172,7 +201,10 @@ def run(key, through, choice, effort):
         if count >= 11:
             raise RuntimeError("Diagnostic request limit reached")
         count += 1
-        if stage in ("E", "F") and payload.get("tools") == [agent._TOOL]:
+        if stage in ("E", "F") and any(
+            message.get("role") == "system" and message.get("content") == agent._SYSTEM
+            for message in payload.get("messages", [])
+        ):
             stage = "F"
         payload = dict(payload)
         if effort:
@@ -187,10 +219,10 @@ def run(key, through, choice, effort):
     def probe(messages, **options):
         return post(
             dict(
-                model=intake._MODEL,
+                model=intake.selected_model(),
                 messages=messages,
                 temperature=0,
-                max_tokens=500,
+                **intake.request_options(),
                 **options,
             ),
             12,
@@ -200,6 +232,7 @@ def run(key, through, choice, effort):
         time.monotonic() + 80, lambda *_: None, observe=report, key=key
     )
     token = intake.active.set(activity)
+    protocol_token = intake.protocol_override.set(protocol)
     try:
         message = probe([{"role": "user", "content": "Reply with READY."}])
         if (message.get("content") or "").strip() != "READY":
@@ -220,45 +253,86 @@ def run(key, through, choice, effort):
             raise ValueError("Structured JSON check failed")
         if through == stage:
             return
-        stage = "C"
-        turns = [
-            {
-                "role": "user",
-                "content": "Call lookup_schedule once with empty arguments, then report the room returned.",
-            }
-        ]
-        message = probe(turns, tools=intake._TOOLS[:1], tool_choice="required")
-        calls = message.get("tool_calls")
-        if (
-            not isinstance(calls, list)
-            or len(calls) != 1
-            or not last["tool_calls"][0]["arguments_valid"]
-            or last["tool_calls"][0]["name"] != "lookup_schedule"
-        ):
-            raise ValueError("Tool call check failed")
-        if through == stage:
-            return
-        stage = "D"
-        turns.extend(
-            [
+
+        def tool_probe(mode):
+            nonlocal stage
+            intake.protocol_override.set(mode)
+            turns = [
                 {
-                    "role": "assistant",
-                    "content": message.get("content"),
-                    "tool_calls": calls,
-                },
-                {
-                    "role": "tool",
-                    "tool_call_id": calls[0]["id"],
-                    "content": json.dumps({"room": "Reef"}),
-                },
+                    "role": "user",
+                    "content": "Call lookup_schedule once with scope current_event, then return JSON with room set to the room returned.",
+                }
             ]
-        )
-        message = probe(turns, tools=intake._TOOLS[:1], tool_choice="none")
-        if message.get("tool_calls") or not re.search(
-            r"\bReef\b", message.get("content") or ""
-        ):
-            raise ValueError("Tool continuation check failed")
-        if through == stage:
+
+            def request(choice):
+                payload = {
+                    "model": intake.selected_model(),
+                    "messages": turns,
+                    "temperature": 0,
+                    **intake.request_options(),
+                    "tools": intake._TOOLS[:1],
+                    "tool_choice": choice,
+                }
+                with patch.object(intake, "_post", post):
+                    return intake.protocol_post(payload, 12)["choices"][0]["message"]
+
+            stage = "C"
+            message = request("required")
+            calls = message.get("tool_calls")
+            if (
+                not isinstance(calls, list)
+                or len(calls) != 1
+                or calls[0].get("function", {}).get("name") != "lookup_schedule"
+                or not arguments(calls[0], "lookup_schedule")["valid"]
+            ):
+                last["category"] = "tool_argument_validation_failed"
+                raise ValueError("Tool call check failed")
+            if through == "C":
+                return
+            stage = "D"
+            turns.extend(
+                [
+                    {
+                        "role": "assistant",
+                        "content": message.get("content"),
+                        "tool_calls": calls,
+                    },
+                    {
+                        "role": "tool",
+                        "tool_call_id": calls[0]["id"],
+                        "content": json.dumps({"room": "Reef"}),
+                    },
+                ]
+            )
+            message = request("none")
+            if message.get("tool_calls") or not re.search(
+                r"\bReef\b", message.get("content") or ""
+            ):
+                last["category"] = "tool_continuation_failed"
+                raise ValueError("Tool continuation check failed")
+
+        try:
+            tool_probe(protocol)
+        except (RuntimeError, ValueError, TypeError, KeyError, IndexError):
+            category = last.get("category") or "tool_response_invalid"
+            if protocol != "native" or category not in (
+                "unsupported_parameter",
+                "invalid_request",
+                "invalid_response_shape",
+                "tool_response_invalid",
+                "tool_argument_validation_failed",
+                "tool_continuation_failed",
+            ):
+                raise
+            print(
+                json.dumps(
+                    {"stage": stage, "native_failed": category, "fallback": "json"}
+                ),
+                flush=True,
+            )
+            protocol = "json"
+            tool_probe(protocol)
+        if through in ("C", "D"):
             return
         stage = "E"
         activity.requests = 0
@@ -283,6 +357,11 @@ def run(key, through, choice, effort):
                     and any(o["tool"] == "simulate" for o in result["observations"])
                 )
         if not passed:
+            last["category"] = (
+                "intake_canary_failed"
+                if through == "E"
+                else "investigate_canary_failed"
+            )
             raise ValueError("Aftershock canary check failed")
     except (RuntimeError, ValueError, TypeError, KeyError, IndexError):
         print(
@@ -298,6 +377,7 @@ def run(key, through, choice, effort):
         )
         return 1
     finally:
+        intake.protocol_override.reset(protocol_token)
         intake.active.reset(token)
     return 0
 
@@ -309,18 +389,31 @@ def main():
         "--tool-choice", choices=("required", "auto"), default="required"
     )
     parser.add_argument("--reasoning-effort", choices=("none", "low", "high"))
+    parser.add_argument(
+        "--protocol",
+        choices=("native", "json"),
+        default=os.getenv("AFTERSHOCK_PROTOCOL", "native"),
+    )
     args = parser.parse_args()
-    if not sys.stdin.isatty():
-        parser.exit(2, "Run from an interactive Windows terminal.\n")
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("error", getpass.GetPassWarning)
-            key = getpass.getpass("Dedicated NVIDIA application key (hidden): ").strip()
-    except (getpass.GetPassWarning, EOFError, KeyboardInterrupt):
-        parser.exit(2, "Masked key entry unavailable or canceled.\n")
+    key = os.getenv("AFTERSHOCK_API_KEY", "").strip()
+    if not key:
+        if not sys.stdin.isatty():
+            parser.exit(
+                2, "Set AFTERSHOCK_API_KEY or run from an interactive terminal.\n"
+            )
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", getpass.GetPassWarning)
+                key = getpass.getpass(
+                    "Dedicated NVIDIA application key (hidden): "
+                ).strip()
+        except (getpass.GetPassWarning, EOFError, KeyboardInterrupt):
+            parser.exit(2, "Masked key entry unavailable or canceled.\n")
     if not key:
         parser.exit(2, "Application key required.\n")
-    status = run(key, args.through, args.tool_choice, args.reasoning_effort)
+    status = run(
+        key, args.through, args.tool_choice, args.reasoning_effort, args.protocol
+    )
     if not status:
         print(json.dumps({"passed": True, "through": args.through}))
     return status or 0

@@ -1,6 +1,5 @@
 @echo off
 setlocal
-rem Inherit AFTERSHOCK_ACCEPT_NVIDIA_ALIAS from this terminal when explicitly set.
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (
   python -m venv .venv || goto fail

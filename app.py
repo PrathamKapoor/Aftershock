@@ -205,10 +205,12 @@ def create_app(path=None, *, require_shared=False):
 
     @api.get(API + "/config")
     def config():
-        from service.intake import configured
+        from service.intake import configured, selected_model
 
+        live = store is not None and configured()
         return {
-            "live": store is not None and configured(),
+            "live": live,
+            "model": selected_model() if live else None,
             "storage": ("postgresql" if store.shared else "sqlite")
             if store
             else "unconfigured",

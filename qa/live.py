@@ -37,7 +37,6 @@ def main():
         sent=False,
         provider_reached=False,
         identity_returned_and_matched=False,
-        accepted_observed_alias=False,
         tool_verified=False,
         recommendation_verified=False,
         deployed_verified=False,
@@ -71,8 +70,7 @@ def main():
         report.update(
             sent=meter.requests > 0,
             provider_reached=meter.reached,
-            identity_returned_and_matched=meter.identity and not meter.observed_alias,
-            accepted_observed_alias=meter.observed_alias,
+            identity_returned_and_matched=meter.identity,
             requests=meter.requests,
         )
     print(json.dumps(report))
