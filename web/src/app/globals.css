@@ -1037,7 +1037,7 @@ details p {
   background: #f1f4fa;
   color: #121d37;
   font:
-    15px "Manrope Variable",
+    15px var(--as-font),
     sans-serif;
   font-variant-numeric: tabular-nums;
 }
@@ -2173,7 +2173,7 @@ aside h2 svg {
 }
 
 body {
-  font-family: "Manrope Variable", "Segoe UI", Arial, sans-serif;
+  font-family: var(--as-font);
 }
 .confirm {
   position: relative;
@@ -2386,7 +2386,7 @@ body {
 .eyeline {
   color: #aabbd1;
   margin-bottom: 15px;
-  font: 600 13px/1.4 "Manrope Variable", "Segoe UI", Arial, sans-serif;
+  font: 600 13px/1.4 var(--as-font);
   letter-spacing: 0.015em;
   text-transform: none;
 }
@@ -2453,7 +2453,7 @@ body {
 }
 .hero-flow > div span {
   color: #9db5db;
-  font: 600 11px/1 "Manrope Variable", "Segoe UI", Arial, sans-serif;
+  font: 600 11px/1 var(--as-font);
   font-variant-numeric: tabular-nums;
 }
 .hero-flow > div b {

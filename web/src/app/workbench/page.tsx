@@ -18,6 +18,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./workbench.module.css";
 import { WorkbenchReset, WorkbenchSelect, WorkbenchTime } from "@/components/workbench/controls";
+import { EventWizard, type WizardEventData } from "@/components/workbench/event-wizard";
 
 type Session = {
   id: string;
@@ -734,6 +735,48 @@ export default function Home() {
       setBusy(false);
     }
   };
+  const applyWizardEvent = async (draft: WizardEventData) => {
+    const preview = await json<{ event: EventData; digest: string }>(
+      `/api/v1/runs/${encodeURIComponent(state.id)}/import-preview`,
+      {
+        method: "POST",
+        body: JSON.stringify({ revision: state.revision, event: draft }),
+      },
+    );
+    const next = await json<State>(
+      `/api/v1/runs/${encodeURIComponent(state.id)}/import`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          revision: state.revision,
+          event: preview.event,
+          digest: preview.digest,
+        }),
+      },
+    );
+    window.sessionStorage.setItem("aftershock-run-id", next.id);
+    setExtra(false);
+    setFocusId("");
+    setState(next);
+    edit(false);
+    hold(false);
+    toggle(false);
+    setMessage("");
+    setCustomFaultChoice("");
+    pick("");
+    setSimulation(null);
+    setJournal([]);
+    journalCursor.current = 0;
+    const initial = exampleClosure(next.event);
+    setRoom(initial.room);
+    from(time(initial.start));
+    until(time(initial.end));
+    setEditorText(JSON.stringify(next.event, null, 2));
+    setObjective(next.objective ?? "fewest");
+    setIncidentText(exampleIncident(next.event));
+    setImportPreview(null);
+    setImportMessage("Event created from wizard. New event and attendee link are active.");
+  };
   const disrupt = () =>
     send("faults", {
       closures: (selectedFaultOption?.rooms ?? []).map((room) => ({
@@ -968,6 +1011,11 @@ export default function Home() {
             </p>
           </div>
           <div className="hero-side">
+            <EventWizard
+              event={state.event}
+              disabled={busy}
+              onApply={applyWizardEvent}
+            />
             <div className="mode" data-live={shown.mode === "live"}>
               <span className="mode-light" aria-hidden="true" />
               <span className="mode-copy">

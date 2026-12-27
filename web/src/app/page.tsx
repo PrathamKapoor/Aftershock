@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  CircleCheck,
-  CornerDownRight,
-  MapPin,
-  TriangleAlert,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, CircleCheck } from "lucide-react";
 import RecoveryLoop from "../components/landing/recovery-loop";
+import { SpotlightCard } from "../components/react-bits/SpotlightCard";
 import styles from "../components/landing/landing.module.css";
 
 export const metadata: Metadata = {
@@ -23,19 +16,22 @@ const source = "https://github.com/PrathamKapoor/Aftershock";
 
 const steps = [
   {
+    num: "01",
     title: "Report the closure",
     description:
-      "Record which room is unavailable and when. The solver checks venue hours, capacity, equipment, and session dependencies.",
+      "Record which room went offline and when. The constraint solver checks room hours, capacity, AV equipment, speaker departures, and pinned sessions.",
   },
   {
-    title: "Review a repair",
+    num: "02",
+    title: "Compare safe repairs",
     description:
-      "Compare feasible room and time changes. An organizer decides what to approve before the attendee schedule changes.",
+      "Review feasible room and time moves ranked by fewest moves, least delay, or lowest cost. Nothing changes for attendees until an organizer approves.",
   },
   {
-    title: "Publish and verify",
+    num: "03",
+    title: "Recover mid-flight",
     description:
-      "Carry out the approved actions once, then check that the public schedule and downloadable calendar agree.",
+      "If a second room closes after a volunteer redirect is already committed, Aftershock invalidates the stale approval, preserves the receipt, and replans once.",
   },
 ];
 
@@ -48,12 +44,18 @@ const evidence = [
     metric: "108/108",
     label: "Completed comparisons matched in the expanded benchmark",
   },
-  { metric: "12", label: "Budget-limited searches returned unknown" },
+  {
+    metric: "12",
+    label: "Budget-limited searches returned unknown instead of guessing",
+  },
   {
     metric: "0/104",
     label: "Displayed plans with a hard-constraint violation",
   },
-  { metric: "1", label: "Volunteer redirect recorded across an interruption" },
+  {
+    metric: "1",
+    label: "Volunteer redirect kept intact across a process interruption",
+  },
 ];
 
 const schedule = [
@@ -77,18 +79,18 @@ const schedule = [
 function Mark() {
   return (
     <span className={styles.brandMark}>
-      <svg viewBox="0 0 40 28" width="20" height="15" fill="none" stroke="currentColor" strokeWidth="4" aria-hidden="true">
+      <svg
+        viewBox="0 0 40 28"
+        width="16"
+        height="12"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="4.2"
+        aria-hidden="true"
+      >
         <path d="M1 24H7L18 4L23 13M14 24L20 14L26 24H39M25 4L36 24" />
       </svg>
     </span>
-  );
-}
-
-function DemoLink({ className }: { className: string }) {
-  return (
-    <Link className={`${styles.cta} ${className}`} href={demo} prefetch={false}>
-      Run the recovery demo <ArrowRight size={17} aria-hidden="true" />
-    </Link>
   );
 }
 
@@ -98,219 +100,190 @@ export default function Home() {
       <a className={styles.skip} href="#overview">
         Skip to content
       </a>
-      <div className={styles.dark}>
-        <header className={`${styles.header} ${styles.wrap}`}>
-          <Link className={styles.brand} href="/" aria-label="Aftershock home">
+
+      <div className={styles.headerWrap}>
+        <header className={styles.header}>
+          <Link className={styles.brand} href="/" prefetch={false}>
             <Mark />
-            Aftershock
+            <span>Aftershock</span>
           </Link>
-          <nav className={styles.nav} aria-label="Main navigation">
-            <a href="#overview">Overview</a>
+          <nav className={styles.nav} aria-label="Primary">
             <a href="#how-it-works">How it works</a>
-            <a href="#recovery-demo">Recovery demo</a>
-            <a href="#engineering">Engineering</a>
+            <a href="#second-failure">Second failure</a>
+            <a href="#evidence">Evidence</a>
+            <a href={source} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
           </nav>
-          <Link
-            className={styles.headerLink}
-            href="/workbench/"
-            prefetch={false}
-          >
-            Workbench <ArrowUpRight size={15} aria-hidden="true" />
+          <Link className={styles.navAction} href="/workbench/" prefetch={false}>
+            Open workbench <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </header>
       </div>
+
       <main id="overview">
-        <div className={styles.dark}>
-          <div className={styles.wrap}>
-            <section className={styles.hero} aria-labelledby="hero-title">
-              <div className={styles.heroCopy}>
-                <p className={styles.kicker}>
-                  <i aria-hidden="true" /> Event recovery workbench
-                </p>
-                <h1 id="hero-title">
-                  What happens when the backup plan breaks?
-                </h1>
-                <p className={styles.heroDescription}>
-                  Repair a disrupted event schedule, keep completed work in
-                  place, and publish the update only after an organizer approves
-                  it.
-                </p>
-                <div className={styles.heroActions}>
-                  <DemoLink className={styles.primary} />
-                  <Link
-                    className={`${styles.cta} ${styles.secondary}`}
-                    href="/workbench/"
-                    prefetch={false}
-                  >
-                    Open workbench
-                  </Link>
-                </div>
-              </div>
-              <RecoveryLoop />
-            </section>
-            <a className={styles.readMore} href="#how-it-works">
-              <ArrowDown size={15} aria-hidden="true" /> How recovery works
-            </a>
+        <section className={styles.hero}>
+          <h1 className={styles.headline}>
+            What happens when the backup plan{" "}
+            <span className={styles.headlineAccent}>breaks?</span>
+          </h1>
+          <p className={styles.lead}>
+            Aftershock checks room rules, compares safe schedule repairs, and
+            keeps completed work in place even when a second room closes
+            halfway through recovery.
+          </p>
+          <div className={styles.actions}>
+            <Link
+              className={`${styles.cta} ${styles.ctaPrimary}`}
+              href={demo}
+              prefetch={false}
+            >
+              Run the recovery demo <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link
+              className={`${styles.cta} ${styles.ctaSecondary}`}
+              href="/workbench/"
+              prefetch={false}
+            >
+              Open workbench <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
           </div>
-        </div>
+          <p className={styles.heroMeta}>
+            Simulated Harbour Summit · No account required · PostgreSQL-backed
+          </p>
+        </section>
 
-        <div className={styles.paper}>
-          <section
-            id="how-it-works"
-            className={`${styles.section} ${styles.wrap}`}
-            aria-labelledby="process-title"
-          >
-            <div className={styles.sectionIntro}>
-              <h2 id="process-title">
-                One room closes.
-                <br />
-                The whole schedule feels it.
+        <section className={styles.stageWrap} aria-label="Recovery illustration">
+          <RecoveryLoop />
+        </section>
+
+        <section className={styles.section} id="how-it-works">
+          <p className={styles.index}>01 / How it works</p>
+          <h2 className={styles.sectionTitle}>
+            From disruption to a verified update in three steps.
+          </h2>
+          <p className={styles.sectionLead}>
+            Every proposed change stays traceable to the constraint solver and
+            requires explicit organizer approval before attendees see it.
+          </p>
+          <ol className={styles.ledger}>
+            {steps.map((step) => (
+              <li key={step.num}>
+                <span className={styles.ledgerNum}>{step.num}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className={styles.section} id="second-failure">
+          <div className={styles.split}>
+            <div>
+              <p className={styles.index}>02 / Second failure</p>
+              <h2 className={styles.sectionTitle}>
+                Even the recovery plan can fail.
               </h2>
-              <p>
-                A room change can affect a speaker, a shared projector, and
-                everyone already heading to the old door. Aftershock gives the
-                organizer a way to compare the consequences before committing to
-                a repair.
+              <p className={styles.sectionLead}>
+                Mid-execution, Hall D and Studio B both go offline. The earlier
+                approval is automatically rejected as stale, the volunteer
+                redirect already committed at Auditorium A stays intact once,
+                and a fresh feasible schedule is published with no duplicate
+                assignment.
               </p>
             </div>
-            <ol className={styles.process}>
-              {steps.map((step, index) => (
-                <li key={step.title}>
-                  <span className={styles.stepNumber}>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section
-            id="recovery-demo"
-            className={`${styles.story} ${styles.wrap}`}
-            aria-labelledby="demo-title"
-          >
-            <div className={styles.storyCopy}>
-              <p className={styles.storyLabel}>
-                <MapPin size={16} aria-hidden="true" /> Harbour Summit, Mumbai
-              </p>
-              <h2 id="demo-title">The second closure is the real test.</h2>
-              <p>
-                The keynote was headed to Hall D when a second incident blocked
-                Hall D and Studio B at 11:00. The old approval became stale. The
-                volunteer was already at Auditorium A and stayed there.
-              </p>
-              <p>
-                With the redirect preserved, the organizer approved a 10:00
-                keynote in Studio B and moved the workshop to Seminar C. Lunch
-                stayed put.
-              </p>
-              <DemoLink className={styles.paperButton} />
-            </div>
-            <div className={styles.preview}>
-              <div className={styles.previewTop}>
-                <strong>Harbour Summit</strong>
-                <span>Demo schedule</span>
+            <SpotlightCard className={styles.spotlightPanel}>
+              <div className={styles.diffTitle}>
+                <strong>Published recovery diff</strong>
+                <span className={styles.diffBadge}>Revision 5</span>
               </div>
-              <div className={styles.previewEvent}>
-                <TriangleAlert size={17} aria-hidden="true" />
-                <span>Hall D and Studio B close at 11:00</span>
-              </div>
-              <table
-                className={styles.previewTable}
-                aria-label="Original and published Harbour Summit schedule"
-              >
+              <table className={styles.diffTable}>
                 <thead>
                   <tr>
-                    <th scope="col">Session</th>
-                    <th scope="col">Original</th>
-                    <th scope="col">Published</th>
+                    <th>Session</th>
+                    <th>Original</th>
+                    <th>Published</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {schedule.map(({ session, original, published }) => (
-                    <tr key={session}>
-                      <th scope="row">{session}</th>
-                      <td>{original}</td>
-                      <td>{published}</td>
+                  {schedule.map((row) => (
+                    <tr key={row.session}>
+                      <td>{row.session}</td>
+                      <td className={styles.diffOrig}>{row.original}</td>
+                      <td className={styles.diffPub}>{row.published}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <div className={styles.previewReceipt}>
-                <CircleCheck size={16} aria-hidden="true" /> Volunteer redirect
-                retained once
+              <div className={styles.receiptLine}>
+                <CircleCheck size={16} aria-hidden="true" />
+                <span>
+                  Volunteer redirect retained once from the interrupted approval
+                  — zero duplicate roster inserts on retry.
+                </span>
               </div>
-            </div>
-          </section>
+            </SpotlightCard>
+          </div>
+        </section>
 
-          <section
-            id="engineering"
-            className={`${styles.section} ${styles.wrap} ${styles.engineering}`}
-            aria-labelledby="engineering-title"
-          >
-            <div className={styles.sectionIntro}>
-              <h2 id="engineering-title">What the evidence shows.</h2>
-              <p>
-                These checks use synthetic events. Completed searches were
-                compared with exhaustive enumeration. An interrupted run tested
-                whether the saved redirect could survive a restart.
-              </p>
-            </div>
-            <dl className={styles.evidence}>
-              {evidence.map(({ metric, label }) => (
-                <div key={metric}>
-                  <dt>{label}</dt>
-                  <dd>{metric}</dd>
-                </div>
-              ))}
-            </dl>
-            <a
-              className={styles.evidenceLink}
-              href={`${source}/blob/main/docs/phase2.md`}
-            >
-              Read the evidence and methodology{" "}
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          </section>
-        </div>
+        <section className={styles.section} id="evidence">
+          <p className={styles.index}>03 / Measured evidence</p>
+          <h2 className={styles.sectionTitle}>
+            Tested against exhaustive enumeration and real interruption.
+          </h2>
+          <p className={styles.sectionLead}>
+            Synthetic benchmark results reproduced across seeded event layouts
+            and a genuine process-restart recovery test.
+          </p>
+          <div className={styles.metrics}>
+            {evidence.map((item) => (
+              <div className={styles.metric} key={item.label}>
+                <span className={styles.metricValue}>{item.metric}</span>
+                <span className={styles.metricLabel}>{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <div className={styles.dark}>
-          <section
-            className={`${styles.final} ${styles.wrap}`}
-            aria-labelledby="final-title"
-          >
-            <div>
-              <CornerDownRight size={24} aria-hidden="true" />
-              <h2 id="final-title">Take the organizer seat.</h2>
-              <p>
-                Follow the Harbour Summit recovery from the first closure
-                through the attendee calendar.
-              </p>
-            </div>
-            <DemoLink className={styles.primary} />
-          </section>
-        </div>
-      </main>
-      <div className={styles.dark}>
-        <footer className={`${styles.footer} ${styles.wrap}`}>
-          <Link className={styles.brand} href="/" aria-label="Aftershock home">
-            <Mark />
-            Aftershock
-          </Link>
+        <section className={styles.closing}>
           <div>
-            <Link href="/workbench/" prefetch={false}>
-              Workbench
+            <p className={styles.index}>Ready to inspect</p>
+            <h2 className={styles.sectionTitle}>
+              See how Aftershock handles a second closure.
+            </h2>
+          </div>
+          <div className={styles.actions}>
+            <Link
+              className={`${styles.cta} ${styles.ctaPrimary}`}
+              href={demo}
+              prefetch={false}
+            >
+              Run the recovery demo <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <a href={source}>
-              Source code <ArrowUpRight size={14} aria-hidden="true" />
+            <a
+              className={`${styles.cta} ${styles.ctaSecondary}`}
+              href={source}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View source <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
-        </footer>
-      </div>
+        </section>
+      </main>
+
+      <footer className={styles.footer}>
+        <span>Aftershock · Harbour Summit synthetic demo</span>
+        <span>
+          <Link href="/workbench/" prefetch={false}>
+            Workbench
+          </Link>{" "}
+          ·{" "}
+          <a href={source} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        </span>
+      </footer>
     </div>
   );
 }

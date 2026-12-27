@@ -1,16 +1,17 @@
 .shell {
-  --paper: #f6f7f9;
+  --paper: var(--as-paper, #f6f5f0);
   --ink: var(--as-ink);
   --muted: var(--as-muted);
-  --line: #d3dbe4;
-  --blue: #183c65;
-  --green: #236247;
+  --line: var(--as-line, rgba(17, 24, 36, 0.1));
+  --blue: var(--as-cobalt, #284e9c);
+  --green: var(--as-ok, #0e745e);
   display: flex;
   flex-direction: column;
   min-height: 100svh;
   width: 100%;
   background: var(--paper);
   color: var(--ink);
+  font-family: var(--as-font);
   font-variant-numeric: tabular-nums;
 }
 
@@ -23,9 +24,9 @@
 }
 
 .header {
-  background: var(--as-navy);
+  background: var(--as-midnight, #0c1726);
   color: #eff5fc;
-  min-height: 68px;
+  min-height: 58px;
   font-size: 0.875rem;
   gap: 16px;
 }
@@ -37,9 +38,11 @@
   background: transparent;
   border: 0;
   padding: 0;
-  gap: 10px;
+  gap: 9px;
+  font-family: var(--as-display);
   font-size: 1rem;
-  font-weight: 750;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   text-decoration: none;
 }
 
@@ -49,30 +52,31 @@
 }
 
 .mark {
-  width: 29px;
-  height: 21px;
-  color: #a6bfdf;
+  width: 24px;
+  height: 18px;
+  color: #9bb8ee;
 }
 
 .content {
   width: min(100% - 48px, 1056px);
   margin: 0 auto;
-  padding-block: clamp(34px, 7vw, 82px) 64px;
+  padding-block: clamp(34px, 7vw, 76px) 64px;
   flex: 1;
 }
 
 .title {
   border-bottom: 1px solid var(--line);
-  padding-bottom: clamp(22px, 4vw, 40px);
-  margin-bottom: clamp(22px, 4vw, 40px);
+  padding-bottom: clamp(22px, 4vw, 36px);
+  margin-bottom: clamp(22px, 4vw, 36px);
 }
 
 .title h1 {
   margin: 0;
-  font-size: clamp(2.8rem, 7vw, 5.4rem);
-  line-height: 1;
-  font-weight: 760;
-  letter-spacing: -0.068em;
+  font-family: var(--as-display);
+  font-size: clamp(2.6rem, 6.4vw, 4.8rem);
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.045em;
   overflow-wrap: anywhere;
 }
 
