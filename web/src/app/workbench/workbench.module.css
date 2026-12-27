@@ -113,13 +113,13 @@
 
 .heading :global(.eyeline) {
   display: block;
-  margin: 0 0 6px;
-  color: var(--as-cobalt);
-  font-family: var(--as-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin: 0 0 4px;
+  color: var(--as-muted);
+  font-family: var(--as-font);
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .heading :global(.eyeline .hero-event) {
@@ -130,11 +130,11 @@
 .heading:global(.intro) h1 {
   max-width: none;
   color: var(--as-ink);
-  font-family: var(--as-display);
-  font-size: clamp(28px, 2.8vw, 38px);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-family: var(--as-font);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 .heading:global(.intro) :global(p) {
@@ -315,21 +315,21 @@
 
 .decision :global(.railhead) {
   margin-bottom: 4px;
-  color: var(--as-cobalt);
-  font-family: var(--as-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: var(--as-muted);
+  font-family: var(--as-font);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .decision :global(h2) {
   gap: 8px;
   color: var(--as-ink);
-  font-family: var(--as-display);
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-family: var(--as-font);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 /* Clean hairline rows instead of icon-box card clutter (StudyPilot Saved facts style) */

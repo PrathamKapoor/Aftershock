@@ -148,6 +148,9 @@ export default function RecoveryLoop() {
       resize();
       motionPreference();
     });
+    void document.fonts?.ready.then(() => {
+      render();
+    });
 
     return () => {
       cancelAnimationFrame(setupFrame);

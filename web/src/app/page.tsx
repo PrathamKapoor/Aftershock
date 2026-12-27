@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CircleCheck } from "lucide-react";
 import RecoveryLoop from "../components/landing/recovery-loop";
-import { SpotlightCard } from "../components/react-bits/SpotlightCard";
 import styles from "../components/landing/landing.module.css";
 
 export const metadata: Metadata = {
@@ -38,23 +37,23 @@ const steps = [
 const evidence = [
   {
     metric: "30/30",
-    label: "Original feasibility checks matched exhaustive enumeration",
+    label: "Original feasibility checks matched exhaustive enumeration.",
   },
   {
     metric: "108/108",
-    label: "Completed comparisons matched in the expanded benchmark",
+    label: "Completed comparisons matched in the expanded synthetic benchmark.",
   },
   {
     metric: "12",
-    label: "Budget-limited searches returned unknown instead of guessing",
+    label: "Budget-limited searches returned unknown instead of guessing.",
   },
   {
     metric: "0/104",
-    label: "Displayed plans with a hard-constraint violation",
+    label: "Displayed plans contained a hard-constraint violation.",
   },
   {
     metric: "1",
-    label: "Volunteer redirect kept intact across a process interruption",
+    label: "Volunteer redirect kept intact across a real process interruption.",
   },
 ];
 
@@ -81,8 +80,8 @@ function Mark() {
     <span className={styles.brandMark}>
       <svg
         viewBox="0 0 40 28"
-        width="16"
-        height="12"
+        width="14"
+        height="10"
         fill="none"
         stroke="currentColor"
         strokeWidth="4.2"
@@ -116,7 +115,7 @@ export default function Home() {
             </a>
           </nav>
           <Link className={styles.navAction} href="/workbench/" prefetch={false}>
-            Open workbench <ArrowUpRight size={14} aria-hidden="true" />
+            Open workbench <ArrowUpRight size={13} aria-hidden="true" />
           </Link>
         </header>
       </div>
@@ -124,8 +123,7 @@ export default function Home() {
       <main id="overview">
         <section className={styles.hero}>
           <h1 className={styles.headline}>
-            What happens when the backup plan{" "}
-            <span className={styles.headlineAccent}>breaks?</span>
+            What happens when the backup plan breaks?
           </h1>
           <p className={styles.lead}>
             Aftershock checks room rules, compares safe schedule repairs, and
@@ -138,14 +136,14 @@ export default function Home() {
               href={demo}
               prefetch={false}
             >
-              Run the recovery demo <ArrowRight size={16} aria-hidden="true" />
+              Run the recovery demo <ArrowRight size={15} aria-hidden="true" />
             </Link>
             <Link
               className={`${styles.cta} ${styles.ctaSecondary}`}
               href="/workbench/"
               prefetch={false}
             >
-              Open workbench <ArrowUpRight size={15} aria-hidden="true" />
+              Open workbench <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
           </div>
           <p className={styles.heroMeta}>
@@ -158,7 +156,7 @@ export default function Home() {
         </section>
 
         <section className={styles.section} id="how-it-works">
-          <p className={styles.index}>01 / How it works</p>
+          <p className={styles.label}>How it works</p>
           <h2 className={styles.sectionTitle}>
             From disruption to a verified update in three steps.
           </h2>
@@ -180,7 +178,7 @@ export default function Home() {
         <section className={styles.section} id="second-failure">
           <div className={styles.split}>
             <div>
-              <p className={styles.index}>02 / Second failure</p>
+              <p className={styles.label}>Second failure</p>
               <h2 className={styles.sectionTitle}>
                 Even the recovery plan can fail.
               </h2>
@@ -192,10 +190,10 @@ export default function Home() {
                 assignment.
               </p>
             </div>
-            <SpotlightCard className={styles.spotlightPanel}>
+            <div className={styles.diffPanel}>
               <div className={styles.diffTitle}>
                 <strong>Published recovery diff</strong>
-                <span className={styles.diffBadge}>Revision 5</span>
+                <span className={styles.diffMeta}>Revision 5</span>
               </div>
               <table className={styles.diffTable}>
                 <thead>
@@ -216,18 +214,18 @@ export default function Home() {
                 </tbody>
               </table>
               <div className={styles.receiptLine}>
-                <CircleCheck size={16} aria-hidden="true" />
+                <CircleCheck size={15} aria-hidden="true" />
                 <span>
                   Volunteer redirect retained once from the interrupted approval
                   — zero duplicate roster inserts on retry.
                 </span>
               </div>
-            </SpotlightCard>
+            </div>
           </div>
         </section>
 
         <section className={styles.section} id="evidence">
-          <p className={styles.index}>03 / Measured evidence</p>
+          <p className={styles.label}>Measured evidence</p>
           <h2 className={styles.sectionTitle}>
             Tested against exhaustive enumeration and real interruption.
           </h2>
@@ -235,19 +233,19 @@ export default function Home() {
             Synthetic benchmark results reproduced across seeded event layouts
             and a genuine process-restart recovery test.
           </p>
-          <div className={styles.metrics}>
+          <ul className={styles.evidenceList}>
             {evidence.map((item) => (
-              <div className={styles.metric} key={item.label}>
+              <li key={item.label}>
                 <span className={styles.metricValue}>{item.metric}</span>
                 <span className={styles.metricLabel}>{item.label}</span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         <section className={styles.closing}>
           <div>
-            <p className={styles.index}>Ready to inspect</p>
+            <p className={styles.label}>Try it</p>
             <h2 className={styles.sectionTitle}>
               See how Aftershock handles a second closure.
             </h2>
@@ -258,7 +256,7 @@ export default function Home() {
               href={demo}
               prefetch={false}
             >
-              Run the recovery demo <ArrowRight size={16} aria-hidden="true" />
+              Run the recovery demo <ArrowRight size={15} aria-hidden="true" />
             </Link>
             <a
               className={`${styles.cta} ${styles.ctaSecondary}`}
@@ -266,7 +264,7 @@ export default function Home() {
               target="_blank"
               rel="noreferrer"
             >
-              View source <ArrowUpRight size={15} aria-hidden="true" />
+              View source <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
         </section>

@@ -7,11 +7,11 @@
 
 .label {
   color: var(--as-muted);
-  font-family: var(--as-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--as-font);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   line-height: 1.3;
 }
 
