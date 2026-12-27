@@ -1,0 +1,41 @@
+name: Recovery checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      AFTERSHOCK_LIVE: "0"
+      DEMO_URL: http://127.0.0.1:8766
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python -m ruff check --isolated --select E4,E7,E9,F,I --exclude web .
+          python -m pytest -q
+          python -m eval.baseline
+          python -m eval.phase2
+          python -m eval.restart
+      - working-directory: web
+        run: npm ci --no-audit --no-fund && npm run check
+      - run: |
+          python -m playwright install --with-deps chromium
+          python -m uvicorn app:create_app --factory --port 8766 --no-access-log &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --fail --retry 10 --retry-connrefused "$DEMO_URL/readyz"
+          python qa/browser.py
+          python qa/branches.py
+          python qa/judge.py
