@@ -77,6 +77,7 @@ def test_outgoing_identity_gate_never_dispatches(monkeypatch):
 
 def test_live_cases_use_changed_event_and_require_identity(monkeypatch, capsys):
     import sys
+
     from qa import live_cases
 
     monkeypatch.setattr(sys, "argv", ["live_cases", "--send"])

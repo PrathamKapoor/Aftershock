@@ -1,135 +1,113 @@
+<div align="center">
+
 # Aftershock
 
-When an auditorium closes, fixing a spreadsheet is only the first step. An organizer also needs to know whether the volunteer at the door, the public schedule and the downloadable calendar agree. Aftershock lets an organizer rehearse that recovery at Harbour Summit, a fictional campus event in Mumbai.
+**A recovery console for live events when the schedule breaks.**
 
-**Try the public demo.** Open the [Aftershock organizer console](https://aftershock-harbour.vercel.app/). The hosted demo persists organizer runs and public schedules in PostgreSQL. Structured input works without credentials. Reservations, volunteer assignments and queued notices are sandbox records. No guest messages are sent.
+[Open live demo](https://aftershock-harbour.vercel.app/) · [Try the scenario](#try-the-scenario) · [Architecture](#architecture) · [Run locally](#run-locally)
 
-![Choosing Hall D while keeping the workshop in place](docs/comparison.png)
+</div>
 
-## Try the recovery in 30 seconds
+[![Aftershock organizer console showing the live event schedule and room closure controls](docs/console.png)](https://aftershock-harbour.vercel.app/)
 
-1. Open the console and **Attendee view** in separate tabs. Keep the default 10:00–14:00 Auditorium A closure. Select **Find repairs**.
-2. Select **Hall D · 11:00**, check **Pause after volunteer redirect** and choose **Approve & pause**. Reload if you want to confirm the receipt survives.
-3. Keep **Hall D + Studio B** selected and choose **Replan with closures**. Approve **Move keynote to B · 10:00**. The workshop moves to Seminar C. The redirect remains assigned once and lunch stays at 13:00.
-4. Compare the attendee tab after its five-second refresh and download the calendar. Try **Close all AV rooms**. Publication stops. **Reset** clears this demo's effects.
+A room closure affects more than the timetable. A workshop might lose its room, a speaker might run past their departure time, and the volunteer at the old door still needs to know where to send people. Aftershock checks those dependencies, compares feasible repairs, and gives the organizer control over what gets published.
 
-Repeat using **Hall D only** to see Studio B remain available at 11:00. Open **Why affected?** for dependencies or **Constraint details** for rejections. **Closure CSV** replaces the entire list after confirmation and accepts the downloadable CSV template, up to 12 rows and 4 KiB.
+The demo starts at a fictional conference in Mumbai. Halfway through executing an approved plan, two more rooms close. Aftershock invalidates the approval, keeps the completed volunteer assignment, and finds a new plan. An independent attendee page and calendar let you check what actually changed.
 
-## Change the scenario
+## Try the scenario
 
-- Select **Simulate only** with **Keep start times**. B at 10:00 displaces the workshop. Undo to leave receipts and the public schedule untouched. After applying a repair proposal, use **Add closure** to test another room before approval.
-- Open **Events** or expand the event editor. Load **Tidal**, change a capacity and preview the JSON. Confirm to start a separate run. Closing Pier at 09:15 tests a shared stream, 45-minute sessions and three different priorities. Inspect the [custom venue](docs/custom.png).
-- For the exact schema, supported notes and API requests see [the organizer guide](docs/organizer.md). The [evidence record](docs/phase2.md) separates synthetic experiments from real provider access.
+1. Open the [demo](https://aftershock-harbour.vercel.app/) and **Attendee view** in separate tabs. Keep the default Auditorium A closure and select **Find repairs**.
+2. Pick **Hall D · 11:00**, enable **Pause after volunteer redirect**, and approve. Reload to see the saved receipt.
+3. Leave **Hall D + Studio B** selected and choose **Replan with closures**. Approve **Move keynote to B · 10:00**. The workshop moves to Seminar C and the original volunteer redirect remains assigned once.
+4. Refresh the attendee tab and download the calendar. Back in the console, try **Close all AV rooms** to see what happens when no repair meets the constraints.
 
-## Windows quick start
+| Compare the recovery options | Check what attendees see |
+| --- | --- |
+| ![Organizer comparing proposed room and time changes](docs/comparison.png) | ![Attendee schedule showing the published locations and calendar download](docs/attendee.png) |
+| Compare changed sessions, displaced minutes, affected seats, and room cost. | Open the public schedule without an organizer session and download the current calendar. |
 
-Extract this package into a fresh directory. Keep the original project, SQLite run and Git index separate. With Python 3.12 on PATH run the following in that directory. The prebuilt rehearsal ZIP includes web/out. From source, first build the console using the Node steps below. The first launch needs network access for Python dependencies.
+## What it does
 
-```powershell
-.\Start-Aftershock.cmd --port 8766
-```
+- **Find feasible alternatives.** Account for capacity, AV, room hours, shared people and resources, pinned sessions, and budget. Compare options by disruption, time, or cost.
+- **Recover halfway through execution.** Pause after the volunteer redirect, preserve the receipt, and require fresh approval when a later closure changes the plan.
+- **Publish and verify.** Commit the schedule, calendar, and sandbox outbox together. Check public room assignments, start times, session identities, and revision numbers.
+- **Rehearse a different event.** Import JSON or use the Tidal example. Review is read-only until the organizer applies a proposal and approves its effects.
 
-Visit http://127.0.0.1:8766/ and stop with Ctrl+C. Starting without --live explicitly selects manual mode. For the agent path, confirm provider access and quota first. The following command will make up to seven NVIDIA calls for a fictional incident before serving. Later AI notes also use provider quota. Use the dedicated server key at the hidden prompt. Avoid putting secrets in the command, frontend or repository.
-
-```powershell
-.\Start-Aftershock.cmd --live --port 8766
-```
-
-The launcher sets the endpoint, model and AFTERSHOCK_LIVE flag for this process. It requires a grounded lookup, a simulation and a verified B10 recommendation. It stops on failure. Once it passes, choose **Use AI note**, inspect the example, then **Find repairs**. Verify the tool trace before recording. This probe does not certify ongoing provider availability. On a hosted service the launcher is bypassed. Set all four variables explicitly, including AFTERSHOCK_LIVE=1. The existing Render blueprint defaults to manual mode.
-
-## Local setup
-
-Use Python 3.12.10, Node 24.21.0 and npm 11.19.0. In PowerShell from the project root run
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip check
-Set-Location web
-npm.cmd ci --no-audit --no-fund
-npm.cmd run check
-Set-Location ..
-.\.venv\Scripts\python.exe -m uvicorn app:create_app --factory --host 127.0.0.1 --port 8766 --no-access-log
-```
-
-Open [the local console](http://127.0.0.1:8766/). The app creates its SQLite tables on startup. Each new run copies [the fixture](contracts/event.json). Rebuild the static export after frontend edits. Keep one server process. For a separate database, set `AFTERSHOCK_DB` to a writable file path before starting the server.
-
-## How it works
+## Architecture
 
 ```mermaid
 flowchart LR
-    Input[Closure form or CSV] --> API[FastAPI]
-    Note[Optional incident note] --> Agent[Inkling investigator]
-    Agent --> Tools[Read schedule, commitments and simulations]
+    Report[Room closure] --> API[FastAPI]
+    Note[Optional incident note] --> Agent[Inkling investigation]
+    Agent --> Tools[Read schedule and simulate]
     Tools --> Agent
     Agent --> API
-    API --> Solver[Bounded search]
-    Solver --> Preview[Compare proposed changes]
-    Preview --> Approval[Organizer approval]
-    Approval --> Store[PostgreSQL in production, SQLite locally]
-    Store --> Pause[Optional reservation pause]
-    Pause --> API
-    Store --> Public[Public schedule and calendar]
-    Public --> Verify[Read-back checks]
-    Verify --> API
+    API --> Solve[Constraint solver]
+    Solve --> Compare[Compare repairs]
+    Compare --> Approve[Organizer approval]
+    Approve --> Commit[Transactional effects and receipts]
+    Commit --> Pause[Recover after interruption]
+    Pause --> Solve
+    Commit --> Public[Public schedule and calendar]
+    Public --> Verify[Independent readback]
 ```
 
-The optional interpreter chooses one or both distinct read-only schedule and commitments lookups and proposes explicit closures. The server validates evidence, times and room IDs. It can then simulate distinct objectives, inspect returned metrics and select a verified plan. The model has no write tool. The solver checks availability, AV, capacity, shared people, time limits, room costs and pinned work. The default order is changed sessions, summed session seats, absolute minutes displaced and total room cost. Time and cost objectives change the first term. A separate validator checks the proposed assignment at approval. Exhausting the search budget yields an unknown result.
+The bounded investigation path can read the schedule, inspect commitments, and simulate alternatives. It checks the evidence behind each extracted closure before the solver receives it. The solver and independent validator enforce the event constraints. Approval binds a specific plan and revision, while retries reuse committed effects. When search reaches its limit, the solver reports an unknown result.
 
-The owner cookie and the read-only attendee link have separate scopes. The organizer approves a digest, revision and named effects. The pause leaves a committed volunteer record before the reservation. Changing availability invalidates the old approval. The next plan reuses the roster record. A repeated request with the same key returns existing results. The reservation, public artifacts and sandbox outbox are committed together.
+## Tech stack
 
-Seven checks in the standard example cover the roster, reservation, stored projection, stored calendar, outbox, public JSON and downloaded calendar. The final two use HTTP requests inside the application process. Browser tests separately inspect the rendered attendee page. Verification compares session identities, rooms, times and sequence numbers. A failed calendar can be reissued against the same approval after checking the schedule still matches. A notice in the outbox is evidence of queuing only.
+| Layer | Stack |
+| --- | --- |
+| Organizer and attendee UI | Next.js, React, TypeScript, Tailwind CSS, Lucide |
+| API and planner | Python 3.12, FastAPI, Pydantic, bounded constraint search |
+| Persistence | Neon PostgreSQL in production, SQLite locally, Psycopg |
+| Optional investigation | Thinking Machines Inkling 2 Small via NVIDIA |
+| Calendar and verification | iCalendar, pytest, Playwright, GitHub Actions |
+| Hosting | Vercel, with the static Next.js export served by FastAPI |
 
-## Test and reproduce
+## Results
 
-With the app running, use another PowerShell window from the same directory.
+| Check | Observed result |
+| --- | --- |
+| Original synthetic feasibility benchmark | **30/30** matched exhaustive enumeration |
+| Expanded synthetic benchmark | **108/108** completed comparisons matched. **12** deliberately budget-limited searches returned unknown. |
+| Hard constraints | **0** observed violations across **104** displayed plans |
+| Process interruption | A new process resumed after the committed redirect and completed recovery with **one** volunteer assignment. |
+| Hosted attendee access | **5/5** repeated guest reads, plus a separate attendee session, reload, and calendar download |
+
+The benchmarks use fictional events. See [the evidence and methodology](docs/phase2.md) and [raw measurements](docs/phase2-results.json). The public demo uses structured incident input. Live inference has its own server-side configuration and remains unverified for this release.
+
+## Run locally
+
+Install Python 3.12 and Node.js 24 or later, then run these commands from PowerShell.
+
+```powershell
+git clone https://github.com/PrathamKapoor/Aftershock.git
+cd Aftershock
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm.cmd --prefix web ci --no-audit --no-fund
+npm.cmd --prefix web run check
+.\Start-Aftershock.cmd --port 8766
+```
+
+Open [localhost:8766](http://127.0.0.1:8766/). Local SQLite initializes automatically. For hosting, configure a pooled PostgreSQL connection via the server environment and use `main:app`. `/readyz` reports storage readiness. See [configuration values](.env.example), the [organizer guide](docs/organizer.md), and the [API contract](contracts/v1.md).
+
+<details>
+<summary>Run the tests and benchmarks</summary>
 
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pytest -q
-& $python -m ruff check --isolated --select E4,E7,E9,F,I --exclude web .
 & $python -m eval.baseline
 & $python -m eval.phase2
 & $python -m eval.restart
-$env:DEMO_URL = "http://127.0.0.1:8766"
 & $python -m playwright install chromium
-& $python qa/browser.py
-& $python qa/branches.py
-& $python qa/judge.py
+& $python -m qa.production_smoke https://aftershock-harbour.vercel.app/
 ```
 
-For an existing compatible browser, set `CHROMIUM_PATH` to its executable and omit the download. `DEMO_URL` and `CAPTURES` override the browser test defaults. Captures go into ignored output. See [API examples](contracts/v1.md), [research notes](docs/research.md) and [raw measurements](docs/benchmark.json).
+</details>
 
-**Synthetic comparison.** The planner matched the tiny enumerator on 30/30 feasibility cases, including 16 feasible schedules. Flexible-first greedy found 1/16 feasible schedules. Case 9 was a tie. This intentionally difficult ordering does not establish performance on real events. Both redirect strategies had zero duplicate records. Replaying the durable insert made one extra attempt.
+## Demo scope
 
-## Optional backend and hosting
-
-The preferred target is Vercel. Import the repository root as a [FastAPI project](https://vercel.com/docs/frameworks/backend/fastapi) with Node 24. The entry point in `pyproject.toml` selects `main:app`. The build in `vercel.json` checks and generates the Next.js export. FastAPI mounts that export at the root after declaring the API routes. Check `/healthz` for process health and `/readyz` for storage readiness.
-
-**Shared production storage.** The Vercel entry point requires PostgreSQL. Connect a pooled Neon database as `AFTERSHOCK_DATABASE_URL` in the Vercel Production environment and deploy. The public `/readyz` reports `storage: postgresql`. A missing or unreachable database returns 503. Local development uses SQLite. Existing temporary-host runs need to be recreated after switching storage.
-
-Run `python -m qa.production_smoke https://aftershock-harbour.vercel.app` from a network-enabled terminal with Playwright Chromium installed. This creates two synthetic organizer sessions and checks the published attendee link from separate guest contexts, retries after a delay, and validates downloaded calendar fields. With a second accessible deployment on the same database, add `--reader-url https://<second-deployment>` to test cross-deployment HTTP reads. The operator's seven checks cover the database and in-process HTTP. The smoke test separately verifies external HTTP and browser rendering.
-
-
-For live investigation obtain a separate [application key](https://build.nvidia.com/thinkingmachines/inkling-2-small). Set the following under Vercel Project Settings → Environment Variables for the backend, then redeploy. For local use start the masked launcher above. A running process will not inherit values from another terminal.
-
-| Variable | Value |
-|---|---|
-| AFTERSHOCK_API_KEY | Dedicated secret, never a client variable |
-| AFTERSHOCK_LIVE | 1 |
-| AFTERSHOCK_BASE_URL | https://integrate.api.nvidia.com/v1 |
-| AFTERSHOCK_MODEL | thinkingmachines/inkling-2-small (default) |
-| AFTERSHOCK_PROTOCOL | `native` by default. Use `json` for the structured action protocol if native tools fail verification. |
-
-No dotenv file loads automatically. Confirm included usage before enabling the endpoint. Run `python -m qa.live` for a no-send check. The launcher already runs the opt-in probe, so do not run a second probe for the same launch. The guard limits one process to 30 provider requests. A public deployment can have multiple processes. Keep hosted live mode off without provider-level spending controls.
-
-## Limits
-
-One IST day, up to eight rooms, twelve sessions, six movable sessions and eight candidate starts. Schedules use synthetic data. No ticketing integration, production accounts or external delivery. Runs expire after seven days. Old rows are not automatically purged. Keep attendee links private to the trial. See [provenance](THIRD_PARTY.md), [judge questions](docs/faq.md) and [the public view](docs/attendee.png).
-## Diagnose NVIDIA from Windows
-
-After installing the Python dependencies, run `.\Diagnose-NVIDIA.cmd`. It reads `AFTERSHOCK_API_KEY` from the current process and falls back to masked entry in an interactive terminal. The diagnostic checks the outgoing Inkling model at Stage A and reports status, latency, model IDs, finish reason, token counts and tool argument validity. It excludes credentials, raw responses and reasoning text.
-
-A through D test plain text, JSON, a model-selected read and observation continuation. E and F test a grounded incident and an objective-dependent recommendation. Use `--through A` to verify the provider and exact model identity with a single request. Confirm available included quota before running a probe. See [NVIDIA's Inkling API reference](https://build.nvidia.com/thinkingmachines/inkling-2-small/apireference).
-
-The diagnostic can switch to the structured JSON action protocol when the provider rejects native tool selection or continuation. Use `--protocol json` to select it explicitly. The app uses the same allowlisted tools and argument validation for either protocol. After A–F passes, `python -m qa.live_cases --send` checks a baseline incident, an unfamiliar renamed room in the Tidal event and an ambiguous incident.
+Aftershock models one IST event day, up to eight rooms and twelve sessions. Reservations, volunteer assignments, and notices are sandbox records. Guests receive the public schedule and calendar through a read-only link. See [third-party credits](THIRD_PARTY.md).
