@@ -116,6 +116,9 @@ export default function AttendeePage() {
   const roomNames = new Map(
     schedule?.rooms?.map((room) => [room.id, room.name]),
   );
+  const previousRoomNames = new Map(
+    current?.previous?.rooms?.map((room) => [room.id, room.name]),
+  );
   const zone =
     schedule?.zone === "Asia/Kolkata" ? "India Standard Time" : schedule?.zone;
   const retry = () => setAttempt((count) => count + 1);
@@ -190,7 +193,12 @@ export default function AttendeePage() {
                       <h3>{session.name}</h3>
                       <p><MapPin size={15} aria-hidden="true" />{roomNames.get(session.room) ?? session.room}</p>
                     </div>
-                    {(moved || rescheduled) && <span className={styles.changed}>{changeLabel}</span>}
+                    {prior && (moved || rescheduled) && (
+                      <div className={styles.change}>
+                        <span className={styles.changed}>{changeLabel}</span>
+                        <p>Previously {previousRoomNames.get(prior.room) ?? prior.room} at {format(prior.start)}</p>
+                      </div>
+                    )}
                   </li>
                 );
               })}
@@ -212,7 +220,7 @@ export default function AttendeePage() {
       </div>
 
       <footer className={styles.footer}>
-        <Link href="/">Organizer console <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        <Link href="/workbench/">Organizer workbench <ArrowUpRight size={15} aria-hidden="true" /></Link>
       </footer>
     </main>
   );

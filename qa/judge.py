@@ -29,6 +29,10 @@ def exercise(browser, width):
     def btn(label):
         return page.get_by_role("button", name=label, exact=True)
 
+    def select(field, option):
+        page.get_by_role("combobox", name=field).click()
+        page.get_by_role("option", name=option, exact=True).click()
+
     def snap(name):
         page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=OUT / f"{width}-{name}.png", full_page=True)
@@ -43,7 +47,7 @@ def exercise(browser, width):
         assert response.value.ok, response.value.status
         return response.value.json()
 
-    page.goto(BASE)
+    page.goto(BASE + "/workbench/")
     expect(btn("Find repairs")).to_be_visible()
     session = "aftershock-run-id"
     source = page.evaluate("(k)=>sessionStorage.getItem(k)", session)
@@ -59,7 +63,9 @@ def exercise(browser, width):
     assert preview["event"]["date"] == "2027-02-14"
     state = act("Confirm and create new run", "import")
     root = BASE + "/api/v1/runs/" + state["id"]
-    expect(page.get_by_label("Closed room")).to_have_value("Pier")
+    expect(page.get_by_role("combobox", name="Closed room")).to_contain_text(
+        "Pier theatre"
+    )
     assert (
         ctx.request.get(BASE + "/api/v1/runs/" + source).json()["event"]["id"]
         == "harbour"
@@ -72,11 +78,11 @@ def exercise(browser, width):
     expect(guest.get_by_text("Ocean futures", exact=True)).to_be_visible()
     assert guest.request.get(root).status == 404
     for objective, room, minute in [
-        ("time", "Reef", 555),
-        ("cost", "Deck", 615),
-        ("fewest", "Reef", 615),
+        ("Keep start times", "Reef", 555),
+        ("Lowest extra cost", "Deck", 615),
+        ("Fewest moves", "Reef", 615),
     ]:
-        page.get_by_label("Planning objective").select_option(objective)
+        select("Planning objective", objective)
         trial = act("Simulate only", "simulate")
         assert trial["plans"][0]["sessions"][0]["room"] == room
         assert trial["plans"][0]["sessions"][0]["start"] == minute
@@ -101,7 +107,7 @@ def exercise(browser, width):
     paused = act("Approve & pause", "approve")
     assert paused["status"] == "paused" and len(paused["receipts"]) == 1
     page.reload()
-    page.get_by_label("Additional closures").select_option("Reef|Deck")
+    select("Additional closures", "North terrace + Upper deck")
     fresh = act("Replan with closures", "faults")
     assert fresh["plans"][0]["sessions"][0]["start"] == 555 and not fresh["published"]
     assert fresh["receipts"] == paused["receipts"]
@@ -136,8 +142,15 @@ def exercise(browser, width):
         ) == instant + timedelta(minutes=s["duration"])
         assert int(item["SEQUENCE"]) == done["event"]["revision"]
     guest.close()
-    page.once("dialog", lambda d: d.accept())
-    reset = act("Reset", "reset")
+    btn("Reset").click()
+    with page.expect_response(
+        lambda response: response.url.endswith("/reset")
+    ) as reply:
+        page.get_by_role("alertdialog", name="Reset this run?").get_by_role(
+            "button", name="Reset run", exact=True
+        ).click()
+    assert reply.value.ok
+    reset = reply.value.json()
     assert reset["event"]["sessions"] == original["sessions"]
     assert not errors, errors
     if width > 1000:

@@ -99,3 +99,62 @@ def test_live_cases_use_changed_event_and_require_identity(monkeypatch, capsys):
     assert live_cases.main() == 1
     reports = json.loads(capsys.readouterr().out)["cases"]
     assert [r["passed"] for r in reports] == [True, True, False]
+
+
+def test_json_protocol_runs_grounded_investigation_offline(monkeypatch):
+    import httpx
+
+    from event_io import example
+
+    monkeypatch.setenv("AFTERSHOCK_LIVE", "1")
+    monkeypatch.setenv("AFTERSHOCK_API_KEY", "synthetic")
+    monkeypatch.setenv("AFTERSHOCK_PROTOCOL", "json")
+    monkeypatch.delenv("AFTERSHOCK_MODEL", raising=False)
+    monkeypatch.setattr(intake, "_calls", 0)
+    envelopes = iter(
+        [
+            {"tool": "lookup_schedule", "arguments": {"scope": "current_event"}},
+            {
+                "final": {
+                    "closures": [
+                        {
+                            "room": "A",
+                            "start": 600,
+                            "end": 840,
+                            "room_evidence": "A",
+                            "time_evidence": "10:00–14:00",
+                        }
+                    ]
+                }
+            },
+            {"tool": "simulate", "arguments": {"objective": "time"}},
+            {"final": {"objective": "time", "recommended": "B10"}},
+        ]
+    )
+    requests = []
+
+    def post(self, url, **kwargs):
+        payload = kwargs["json"]
+        requests.append(payload)
+        assert payload["model"] == intake._MODEL
+        assert payload["response_format"] == {"type": "json_object"}
+        assert "tools" not in payload
+        return httpx.Response(
+            200,
+            json={
+                "model": intake._MODEL,
+                "choices": [{"message": {"content": json.dumps(next(envelopes))}}],
+            },
+            request=httpx.Request("POST", url),
+        )
+
+    monkeypatch.setattr(httpx.Client, "post", post)
+    result = agent.investigate(
+        "A closes 10:00–14:00. Keep the keynote at ten if possible",
+        {"event": example("harbour")},
+        lambda *_: None,
+    )
+    assert result["recommended"] == "B10"
+    assert result["closures"] == [{"room": "A", "start": 600, "end": 840}]
+    assert result["budget"]["requests"] == 4
+    assert len(requests) == 4

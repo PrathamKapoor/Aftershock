@@ -1,4 +1,5 @@
 import "./font.css";
+import "./tokens.css";
 import type { Metadata } from "next";
 import "./globals.css";
 

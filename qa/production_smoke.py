@@ -158,7 +158,7 @@ def exercise(browser, origin, reader, pause_seconds, require_shared):
         page.add_init_script(
             "sessionStorage.setItem('aftershock-run-id'," + repr(done["id"]) + ")"
         )
-        page.goto(origin)
+        page.goto(origin + "/workbench/")
         link = page.get_by_role("link", name="Attendee view")
         expect(link).to_be_visible()
         attendee_url = urljoin(origin, link.get_attribute("href"))

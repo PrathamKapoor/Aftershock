@@ -8,25 +8,28 @@ from playwright.sync_api import expect, sync_playwright
 def exercise(browser):
     p = browser.new_page(viewport={"width": 1366, "height": 768})
     p.set_default_timeout(6500)
-    p.goto(os.getenv("DEMO_URL", "http://127.0.0.1:8765"))
+    p.goto(os.getenv("DEMO_URL", "http://127.0.0.1:8765").rstrip("/") + "/workbench/")
 
     def click(name):
         p.get_by_role("button", name=name, exact=True).click()
 
+    def select(field, option):
+        p.get_by_role("combobox", name=field).click()
+        p.get_by_role("option", name=option, exact=True).click()
+
     def reset():
-        p.once("dialog", lambda d: d.accept())
+        click("Reset")
+        confirm = p.get_by_role("alertdialog", name="Reset this run?")
         with p.expect_response(
             lambda response: response.url.endswith("/reset")
         ) as reply:
-            click("Reset")
+            confirm.get_by_role("button", name="Reset run", exact=True).click()
         assert reply.value.ok
         expect(
-            p.get_by_role(
-                "heading", name="Keep the event moving when the plan changes."
-            )
+            p.get_by_role("heading", name="Recovery workspace", exact=True)
         ).to_be_visible()
 
-    p.get_by_label("Closed room").select_option("B")
+    select("Closed room", "Studio B")
     click("Find repairs")
     click("Move workshop to C · 10:00")
     expect(p.get_by_text("Internal schedule checks passed", exact=True)).to_be_visible()
@@ -36,7 +39,10 @@ def exercise(browser):
         p.get_by_role("button", name="Hall D · 11:00").click()
         p.get_by_role("checkbox").check()
         click("Approve & pause")
-        p.get_by_label("Additional closures").select_option(choice)
+        select(
+            "Additional closures",
+            "Hall D only" if choice == "D" else "Hall D + Studio B",
+        )
         click("Replan with closures")
         expect(p.get_by_text("A new approval is needed")).to_be_visible()
         p.reload()
@@ -49,7 +55,7 @@ def exercise(browser):
         )
         assert sum(r["key"] == "redirect" for r in data["receipts"]) == 1
         reset()
-    p.get_by_label("Closed room").select_option("C")
+    select("Closed room", "Seminar C")
     with p.expect_response(
         lambda response: response.url.endswith("/incidents")
     ) as reply:

@@ -1,0 +1,22 @@
+:root {
+  --as-navy: #142338;
+  --as-midnight: #0d192a;
+  --as-navy-raised: #1b304d;
+  --as-cobalt: #3155a4;
+  --as-blue: #4169c8;
+  --as-ice: #e9effd;
+  --as-paper: #f2f3f0;
+  --as-surface: #fff;
+  --as-ink: #142033;
+  --as-muted: #516074;
+  --as-line: #dce2e9;
+  --as-ok: #147d68;
+  --as-alert: #a54b1b;
+  --as-danger: #b63b40;
+  --as-font: "Manrope Variable", "Segoe UI", Arial, sans-serif;
+  --as-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --as-radius-small: 6px;
+  --as-radius-control: 10px;
+  --as-radius-panel: 14px;
+  --as-radius-editorial: 18px;
+}

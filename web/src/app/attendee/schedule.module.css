@@ -1,7 +1,7 @@
 .shell {
   --paper: #f6f7f9;
-  --ink: #151d2a;
-  --muted: #49586a;
+  --ink: var(--as-ink);
+  --muted: var(--as-muted);
   --line: #d3dbe4;
   --blue: #183c65;
   --green: #236247;
@@ -23,7 +23,7 @@
 }
 
 .header {
-  background: #142439;
+  background: var(--as-navy);
   color: #eff5fc;
   min-height: 68px;
   font-size: 0.875rem;
@@ -211,6 +211,18 @@
   font-weight: 680;
 }
 
+.change {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+}
+
+.list .change p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
 .notice {
   display: flex;
   justify-content: space-between;
@@ -269,7 +281,8 @@
     min-height: 84px;
   }
 
-  .changed {
+  .change {
     grid-column: 2;
+    justify-items: start;
   }
 }

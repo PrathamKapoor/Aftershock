@@ -364,7 +364,7 @@ aside,
   color: var(--amber);
   margin-right: 6px;
 }
-.strip button:last-child {
+.strip > button:last-child {
   margin-left: auto;
 }
 .primary {
@@ -1219,9 +1219,9 @@ aside,
   color: #bd4e10;
 }
 .primary,
-.strip button:last-child,
+.strip > button:last-child,
 .calendar-link,
-.strip button:last-child:hover {
+.strip > button:last-child:hover {
   background: #244fe5;
   color: white;
   border-color: transparent;
@@ -1230,7 +1230,7 @@ aside,
   min-height: 43px;
 }
 .primary:hover,
-.strip button:last-child:hover,
+.strip > button:last-child:hover,
 .calendar-link:hover {
   background: #153bbf;
 }
@@ -2535,14 +2535,14 @@ aside,
   border-radius: 6px;
 }
 .primary,
-.strip button:last-child,
+.strip > button:last-child,
 .calendar-link,
-.strip button:last-child:hover {
+.strip > button:last-child:hover {
   background: #3156a4;
   box-shadow: none;
 }
 .primary:hover,
-.strip button:last-child:hover,
+.strip > button:last-child:hover,
 .calendar-link:hover {
   background: #244381;
 }
