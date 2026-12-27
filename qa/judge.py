@@ -88,7 +88,7 @@ def exercise(browser, width):
         assert trial["plans"][0]["sessions"][0]["start"] == minute
         assert ctx.request.get(root).json() == state
         expect(btn("Apply preview before approval")).to_be_visible()
-        if objective != "fewest":
+        if objective != "Fewest moves":
             btn("Undo simulation").click()
     applied = act("Apply preview before approval", "incidents")
     assert applied["recommended"] == trial["recommended"]
