@@ -1,0 +1,14 @@
+{
+ "version":1,"id":"harbour","name":"Harbour Summit","city":"Mumbai","date":"2026-12-27","zone":"Asia/Kolkata","offset":"+05:30","revision":1,
+ "rooms":[
+ {"id":"A","name":"Auditorium A","capacity":160,"av":true,"projector":true,"opens":600,"cost":0},
+ {"id":"B","name":"Studio B","capacity":140,"av":true,"projector":true,"opens":600,"cost":0},
+ {"id":"C","name":"Seminar C","capacity":50,"av":false,"projector":true,"opens":600,"cost":0},
+ {"id":"D","name":"Hall D","capacity":130,"av":true,"projector":true,"opens":660,"cost":0},
+ {"id":"L","name":"Courtyard","reserved_for":"L","capacity":200,"av":false,"projector":false,"opens":780,"cost":0}],
+ "sessions":[
+ {"id":"K","name":"Opening keynote","room":"A","start":600,"duration":60,"people":120,"need":"av","speaker":"s1","cohort":"delegates","until":750,"pinned":false},
+ {"id":"W","name":"Design workshop","room":"B","start":600,"duration":60,"people":40,"need":"projector","speaker":"s2","cohort":"makers","until":780,"pinned":false},
+ {"id":"L","name":"Lunch","room":"L","start":780,"duration":60,"people":160,"need":null,"speaker":null,"cohort":"all","until":840,"pinned":true}],
+ "starts":[600,660],"budget":0,"volunteer":"v1","redirect_room":"A","buffer":0
+}

@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "id": "tidal",
+  "name": "Tidal Design Forum",
+  "city": "Kochi",
+  "zone": "Asia/Kolkata",
+  "offset": "+05:30",
+  "revision": 1,
+  "date": "2026-12-27",
+  "rooms": [
+    {
+      "id": "Pier",
+      "name": "Pier theatre",
+      "capacity": 110,
+      "av": true,
+      "projector": true,
+      "opens": 540,
+      "closes": 1080,
+      "cost": 0
+    },
+    {
+      "id": "Reef",
+      "name": "Reef room",
+      "capacity": 95,
+      "av": true,
+      "projector": true,
+      "opens": 540,
+      "closes": 1080,
+      "cost": 5000
+    },
+    {
+      "id": "Bay",
+      "name": "Bay studio",
+      "capacity": 48,
+      "av": false,
+      "projector": true,
+      "opens": 540,
+      "closes": 1080,
+      "cost": 0
+    },
+    {
+      "id": "Deck",
+      "name": "Upper deck",
+      "capacity": 100,
+      "av": true,
+      "projector": true,
+      "opens": 615,
+      "closes": 1080,
+      "cost": 0
+    },
+    {
+      "id": "Lobby",
+      "name": "South lobby",
+      "capacity": 180,
+      "av": false,
+      "projector": false,
+      "opens": 540,
+      "closes": 1080,
+      "cost": 0
+    }
+  ],
+  "sessions": [
+    {
+      "id": "Opening",
+      "name": "Ocean futures",
+      "room": "Pier",
+      "start": 555,
+      "duration": 45,
+      "people": 85,
+      "need": "av",
+      "resource": "stream",
+      "pinned": false,
+      "speaker": "spOpening",
+      "cohort": "groupOpening",
+      "until": 680
+    },
+    {
+      "id": "Lab",
+      "name": "Materials lab",
+      "room": "Reef",
+      "start": 555,
+      "duration": 45,
+      "people": 34,
+      "need": "projector",
+      "resource": null,
+      "pinned": false,
+      "speaker": "spLab",
+      "cohort": "groupLab",
+      "until": 840
+    },
+    {
+      "id": "Forum",
+      "name": "Design roundtable",
+      "room": "Bay",
+      "start": 615,
+      "duration": 45,
+      "people": 32,
+      "need": "projector",
+      "resource": "stream",
+      "pinned": false,
+      "speaker": "spForum",
+      "cohort": "groupForum",
+      "until": 840
+    },
+    {
+      "id": "Panel",
+      "name": "Coastal cities",
+      "room": "Deck",
+      "start": 615,
+      "duration": 45,
+      "people": 70,
+      "need": "av",
+      "resource": null,
+      "pinned": false,
+      "speaker": "spPanel",
+      "cohort": "groupPanel",
+      "until": 840
+    },
+    {
+      "id": "Break",
+      "name": "Community lunch",
+      "room": "Lobby",
+      "start": 750,
+      "duration": 60,
+      "people": 150,
+      "need": null,
+      "resource": null,
+      "pinned": true,
+      "speaker": "spBreak",
+      "cohort": "groupBreak",
+      "until": 840
+    }
+  ],
+  "starts": [
+    555,
+    615,
+    675
+  ],
+  "budget": 10000,
+  "buffer": 0,
+  "volunteer": "guide1",
+  "redirect_room": "Pier"
+}
