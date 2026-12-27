@@ -13,48 +13,31 @@ export const metadata: Metadata = {
 const demo = "/workbench/?demo=1";
 const source = "https://github.com/PrathamKapoor/Aftershock";
 
-const steps = [
+const workflow = [
   {
-    num: "01",
-    title: "Report the closure",
-    description:
-      "Record which room went offline and when. The constraint solver checks room hours, capacity, AV equipment, speaker departures, and pinned sessions.",
+    title: "Incident",
+    detail: "Mark a room unavailable and set the affected time window.",
   },
   {
-    num: "02",
-    title: "Compare safe repairs",
-    description:
-      "Review feasible room and time moves ranked by fewest moves, least delay, or lowest cost. Nothing changes for attendees until an organizer approves.",
+    title: "Analysis",
+    detail: "Check capacity, AV, speaker limits, and pinned commitments.",
   },
   {
-    num: "03",
-    title: "Recover mid-flight",
-    description:
-      "If a second room closes after a volunteer redirect is already committed, Aftershock invalidates the stale approval, preserves the receipt, and replans once.",
+    title: "Decision",
+    detail: "Compare feasible plans with explicit trade-offs before approving.",
+  },
+  {
+    title: "Verification",
+    detail: "Publish once, keep receipts across interruptions, and update guests.",
   },
 ];
 
 const evidence = [
-  {
-    metric: "30/30",
-    label: "Original feasibility checks matched exhaustive enumeration.",
-  },
-  {
-    metric: "108/108",
-    label: "Completed comparisons matched in the expanded synthetic benchmark.",
-  },
-  {
-    metric: "12",
-    label: "Budget-limited searches returned unknown instead of guessing.",
-  },
-  {
-    metric: "0/104",
-    label: "Displayed plans contained a hard-constraint violation.",
-  },
-  {
-    metric: "1",
-    label: "Volunteer redirect kept intact across a real process interruption.",
-  },
+  { metric: "30/30", label: "Original feasibility checks matched exhaustive enumeration." },
+  { metric: "108/108", label: "Completed comparisons matched in the expanded benchmark." },
+  { metric: "12", label: "Budget-limited searches returned unknown instead of guessing." },
+  { metric: "0/104", label: "Displayed plans contained a hard-constraint violation." },
+  { metric: "1", label: "Volunteer redirect preserved across a process interruption." },
 ];
 
 const schedule = [
@@ -107,8 +90,8 @@ export default function Home() {
             <span>Aftershock</span>
           </Link>
           <nav className={styles.nav} aria-label="Primary">
-            <a href="#how-it-works">How it works</a>
-            <a href="#second-failure">Second failure</a>
+            <a href="#workflow">How it works</a>
+            <a href="#recovery">Recovery</a>
             <a href="#evidence">Evidence</a>
             <a href={source} target="_blank" rel="noreferrer">
               GitHub
@@ -122,72 +105,62 @@ export default function Home() {
 
       <main id="overview">
         <section className={styles.hero}>
-          <h1 className={styles.headline}>
-            What happens when the backup plan breaks?
-          </h1>
-          <p className={styles.lead}>
-            Aftershock checks room rules, compares safe schedule repairs, and
-            keeps completed work in place even when a second room closes
-            halfway through recovery.
-          </p>
-          <div className={styles.actions}>
-            <Link
-              className={`${styles.cta} ${styles.ctaPrimary}`}
-              href={demo}
-              prefetch={false}
-            >
-              Run the recovery demo <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-            <Link
-              className={`${styles.cta} ${styles.ctaSecondary}`}
-              href="/workbench/"
-              prefetch={false}
-            >
-              Open workbench <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
+          <div className={styles.heroCopy}>
+            <h1 className={styles.headline}>
+              Recover an event when the schedule breaks.
+            </h1>
+            <p className={styles.lead}>
+              When a room becomes unavailable or a session is disrupted,
+              Aftershock evaluates feasible schedule repairs, explains the
+              trade-offs, and lets organizers approve a verified recovery.
+            </p>
+            <div className={styles.actions}>
+              <Link
+                className={`${styles.cta} ${styles.ctaPrimary}`}
+                href="/workbench/"
+                prefetch={false}
+              >
+                Open workbench
+              </Link>
+              <Link className={styles.textLink} href={demo} prefetch={false}>
+                Run the recovery demo <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+            <p className={styles.heroMeta}>
+              Simulated Harbour Summit · No account required · PostgreSQL-backed
+            </p>
           </div>
-          <p className={styles.heroMeta}>
-            Simulated Harbour Summit · No account required · PostgreSQL-backed
-          </p>
+
+          <div className={styles.heroVisual} aria-label="Recovery illustration">
+            <RecoveryLoop />
+          </div>
         </section>
 
-        <section className={styles.stageWrap} aria-label="Recovery illustration">
-          <RecoveryLoop />
-        </section>
-
-        <section className={styles.section} id="how-it-works">
-          <p className={styles.label}>How it works</p>
+        <section className={styles.section} id="workflow">
           <h2 className={styles.sectionTitle}>
-            From disruption to a verified update in three steps.
+            Built around recovery decisions, not manual rescheduling.
           </h2>
-          <p className={styles.sectionLead}>
-            Every proposed change stays traceable to the constraint solver and
-            requires explicit organizer approval before attendees see it.
-          </p>
-          <ol className={styles.ledger}>
-            {steps.map((step) => (
-              <li key={step.num}>
-                <span className={styles.ledgerNum}>{step.num}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </li>
+          <div className={styles.flowStrip}>
+            {workflow.map((item) => (
+              <div className={styles.flowItem} key={item.title}>
+                <strong>{item.title}</strong>
+                <p>{item.detail}</p>
+              </div>
             ))}
-          </ol>
+          </div>
         </section>
 
-        <section className={styles.section} id="second-failure">
+        <section className={styles.section} id="recovery">
           <div className={styles.split}>
             <div>
-              <p className={styles.label}>Second failure</p>
               <h2 className={styles.sectionTitle}>
-                Even the recovery plan can fail.
+                Even the backup plan can fail mid-execution.
               </h2>
               <p className={styles.sectionLead}>
-                Mid-execution, Hall D and Studio B both go offline. The earlier
-                approval is automatically rejected as stale, the volunteer
-                redirect already committed at Auditorium A stays intact once,
-                and a fresh feasible schedule is published with no duplicate
-                assignment.
+                When Hall D and Studio B both go offline after a volunteer
+                redirect is already committed, Aftershock rejects the stale
+                approval, preserves the redirect once, and proposes a new valid
+                schedule with zero duplicate assignments.
               </p>
             </div>
             <div className={styles.diffPanel}>
@@ -225,47 +198,25 @@ export default function Home() {
         </section>
 
         <section className={styles.section} id="evidence">
-          <p className={styles.label}>Measured evidence</p>
-          <h2 className={styles.sectionTitle}>
-            Tested against exhaustive enumeration and real interruption.
-          </h2>
-          <p className={styles.sectionLead}>
-            Synthetic benchmark results reproduced across seeded event layouts
-            and a genuine process-restart recovery test.
-          </p>
-          <ul className={styles.evidenceList}>
-            {evidence.map((item) => (
-              <li key={item.label}>
-                <span className={styles.metricValue}>{item.metric}</span>
-                <span className={styles.metricLabel}>{item.label}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className={styles.closing}>
-          <div>
-            <p className={styles.label}>Try it</p>
-            <h2 className={styles.sectionTitle}>
-              See how Aftershock handles a second closure.
-            </h2>
-          </div>
-          <div className={styles.actions}>
-            <Link
-              className={`${styles.cta} ${styles.ctaPrimary}`}
-              href={demo}
-              prefetch={false}
-            >
-              Run the recovery demo <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-            <a
-              className={`${styles.cta} ${styles.ctaSecondary}`}
-              href={source}
-              target="_blank"
-              rel="noreferrer"
-            >
-              View source <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
+          <div className={styles.split}>
+            <div>
+              <h2 className={styles.sectionTitle}>
+                Measured against exhaustive enumeration.
+              </h2>
+              <p className={styles.sectionLead}>
+                Deterministic solver checks run on every path. This public demo
+                uses structured manual input; live NVIDIA Inkling inference
+                requires a server-side credential.
+              </p>
+            </div>
+            <ul className={styles.evidenceList}>
+              {evidence.map((item) => (
+                <li key={item.label}>
+                  <span className={styles.metricValue}>{item.metric}</span>
+                  <span className={styles.metricLabel}>{item.label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>

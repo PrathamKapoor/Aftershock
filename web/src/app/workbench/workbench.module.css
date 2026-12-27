@@ -6,10 +6,84 @@
 }
 
 .loading {
+  padding: 0;
+  min-height: 100vh;
+}
+
+.skeletonBar {
+  height: 54px;
+  background: var(--as-midnight);
+}
+
+.skeletonBody {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.skeletonGroup {
   display: grid;
-  align-content: start;
-  gap: 12px;
-  padding: 40px max(20px, 5vw);
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.skeletonNote {
+  color: var(--as-muted);
+  font-size: 13.5px;
+  margin: 0;
+}
+
+.skeletonStrip {
+  height: 68px;
+  border-radius: 10px;
+  background: #ecece6;
+  border: 1px solid var(--as-line);
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+}
+
+.skeletonBlock {
+  height: 300px;
+  border-radius: 10px;
+  background: #ecece6;
+  border: 1px solid var(--as-line);
+}
+
+.skeletonSide {
+  height: 220px;
+  border-radius: 10px;
+  background: #ecece6;
+  border: 1px solid var(--as-line);
+}
+
+.techEvidence {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--as-subtle);
+}
+
+.techEvidence summary {
+  cursor: pointer;
+  min-height: auto;
+  color: var(--as-subtle);
+  font-size: 11.5px;
+}
+
+.techEvidence code {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: var(--as-paper);
+  border: 1px solid var(--as-line);
+  font-family: var(--as-mono);
+  font-size: 11px;
+  color: var(--as-muted);
 }
 
 /* Crisp midnight operational bar */
@@ -258,8 +332,8 @@
 }
 
 .composer:global(.strip) :global(button.primary) {
-  margin-left: auto;
-  min-width: 146px;
+  margin-left: 4px;
+  min-width: 140px;
   min-height: 40px;
   padding: 0 18px;
   border-radius: var(--as-radius-control);
@@ -274,12 +348,34 @@
   background: var(--as-navy-raised);
 }
 
-/* Main workspace split — clean hairline divider feel */
+/* Main workspace split — STATE-DEPENDENT HIERARCHY */
 .layout:global(.workspace) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 356px);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 340px);
   align-items: start;
   gap: 20px;
+}
+
+/* Decision-required / paused / verified: promote Recommendation ABOVE the schedule! Zero dead void! */
+.layout:global(.workspace)[data-state="decision"],
+.layout:global(.workspace)[data-state="paused"],
+.layout:global(.workspace)[data-state="verified"],
+.layout:global(.workspace)[data-state="blocked"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.layout:global(.workspace)[data-state="decision"] .decision:global(aside),
+.layout:global(.workspace)[data-state="paused"] .decision:global(aside),
+.layout:global(.workspace)[data-state="verified"] .decision:global(aside),
+.layout:global(.workspace)[data-state="blocked"] .decision:global(aside) {
+  order: -1;
+  position: static;
+}
+
+.layout:global(.workspace)[data-state="decision"] :global(.choices) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
 }
 
 .schedule:global(.board) {

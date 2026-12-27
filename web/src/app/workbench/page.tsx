@@ -19,6 +19,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./workbench.module.css";
 import { WorkbenchReset, WorkbenchSelect, WorkbenchTime } from "@/components/workbench/controls";
 import { EventWizard, type WizardEventData } from "@/components/workbench/event-wizard";
+import { AgentRelay } from "@/components/workbench/agent-relay";
 
 type Session = {
   id: string;
@@ -393,15 +394,25 @@ export default function Home() {
   if (!state)
     return (
       <main className={`${styles.shell} loading ${styles.loading}`}>
-        <h1>Aftershock</h1>
-        {starting ? (
-          "Loading Harbour Summit…"
-        ) : (
-          <>
-            <p>{message}</p>
-            <button onClick={() => window.location.reload()}>Reconnect</button>
-          </>
-        )}
+        <div className={styles.skeletonBar} aria-hidden="true" />
+        <div className={styles.skeletonBody}>
+          <h1>Aftershock</h1>
+          {starting ? (
+            <div className={styles.skeletonGroup} role="status" aria-live="polite">
+              <p className={styles.skeletonNote}>Loading Harbour Summit workspace…</p>
+              <div className={styles.skeletonStrip} />
+              <div className={styles.skeletonGrid}>
+                <div className={styles.skeletonBlock} />
+                <div className={styles.skeletonSide} />
+              </div>
+            </div>
+          ) : (
+            <>
+              <p>{message}</p>
+              <button onClick={() => window.location.reload()}>Reconnect</button>
+            </>
+          )}
+        </div>
       </main>
     );
   const shown = simulation ?? state;
@@ -1248,7 +1259,29 @@ export default function Home() {
             Export your event before leaving.
           </p>
         )}
-        <div className={`workspace ${styles.layout}`}>
+        <AgentRelay
+          hasClosures={closures.length > 0}
+          busy={busy}
+          ready={ready}
+          paused={paused}
+          redirected={redirected}
+          verified={verified}
+          blocked={blocked}
+        />
+        <div
+          className={`workspace ${styles.layout}`}
+          data-state={
+            paused
+              ? "paused"
+              : ready
+                ? "decision"
+                : verified
+                  ? "verified"
+                  : blocked
+                    ? "blocked"
+                    : "ready"
+          }
+        >
           <section className={`board ${styles.schedule}`}>
             <div className="boardhead">
               <h2>
@@ -1880,34 +1913,54 @@ export default function Home() {
               {journal
                 .slice(-12)
                 .reverse()
-                .map((entry) => (
-                  <li key={entry.seq}>
-                    <span className="journal-dot" />
-                    <time>
-                      {entry.at
-                        ? new Date(entry.at).toLocaleTimeString("en-GB", {
-                            timeZone: event.zone || "Asia/Kolkata",
-                          })
-                        : `#${entry.seq}`}
-                    </time>
-                    <b>
-                      {entry.source} · {entry.action}
-                    </b>
-                    <span>
-                      {entry.detail}{" "}
-                      <small>
-                        · {entry.status} · rev {entry.revision}
-                      </small>
-                    </span>
-                    {entry.reason && <small>{entry.reason}</small>}
-                  </li>
-                ))}
+                .map((entry) => {
+                  const key = `${entry.source ?? ""}:${entry.action ?? ""}`.toLowerCase();
+                  const title =
+                    key.includes("create")
+                      ? "Workspace initialized"
+                      : key.includes("incident")
+                        ? "Incident evaluated"
+                        : key.includes("fault")
+                          ? "Second disruption recorded"
+                          : key.includes("approve")
+                            ? entry.detail.toLowerCase().includes("paused")
+                              ? "Approval paused after redirect"
+                              : "Recovery approved"
+                            : key.includes("verify")
+                              ? "Schedule verified"
+                              : key.includes("reset")
+                                ? "Run reset"
+                                : key.includes("import")
+                                  ? "Event imported"
+                                  : entry.detail;
+                  return (
+                    <li key={entry.seq}>
+                      <span className="journal-dot" />
+                      <time>
+                        {entry.at
+                          ? new Date(entry.at).toLocaleTimeString("en-GB", {
+                              timeZone: event.zone || "Asia/Kolkata",
+                            })
+                          : `#${entry.seq}`}
+                      </time>
+                      <b>{title}</b>
+                      <span>
+                        {entry.detail !== title ? entry.detail : null}
+                        <details className={styles.techEvidence}>
+                          <summary>Technical evidence</summary>
+                          <code>
+                            {entry.source} · {entry.action} · {entry.status} · rev{" "}
+                            {entry.revision}
+                            {entry.reason ? ` · ${entry.reason}` : ""}
+                          </code>
+                        </details>
+                      </span>
+                    </li>
+                  );
+                })}
             </ol>
           ) : (
-            <p>
-              Waiting for service activity. New events are polled incrementally
-              and deduplicated by sequence.
-            </p>
+            <p>No recovery events recorded yet.</p>
           )}
         </section>
         <div className="tools">
