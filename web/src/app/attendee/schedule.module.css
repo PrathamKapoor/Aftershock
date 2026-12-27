@@ -1,10 +1,10 @@
 .shell {
-  --paper: var(--as-paper, #f6f5f0);
-  --ink: var(--as-ink);
-  --muted: var(--as-muted);
-  --line: var(--as-line, rgba(17, 24, 36, 0.1));
-  --blue: var(--as-cobalt, #284e9c);
-  --green: var(--as-ok, #0e745e);
+  --paper: #07090d;
+  --ink: #f4f6fa;
+  --muted: #98a4b8;
+  --line: rgba(255, 255, 255, 0.08);
+  --blue: #7aa2f7;
+  --green: #34d399;
   display: flex;
   flex-direction: column;
   min-height: 100svh;
@@ -24,9 +24,10 @@
 }
 
 .header {
-  background: var(--as-midnight, #0c1726);
-  color: #eff5fc;
-  min-height: 58px;
+  background: rgba(10, 13, 18, 0.94);
+  border-bottom: 1px solid var(--line);
+  color: #f4f6fa;
+  min-height: 56px;
   font-size: 0.875rem;
   gap: 16px;
 }

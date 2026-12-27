@@ -7,45 +7,52 @@
 }
 
 :root {
-  /* Aftershock identity palette — restrained & calm */
-  --as-midnight: #0f172a;
-  --as-navy: #142338;
-  --as-navy-raised: #1e293b;
-  --as-cobalt: #2d55a0;
-  --as-blue: #3b66c4;
-  --as-ice: #eef3fc;
+  color-scheme: dark;
 
-  /* Calm neutral surfaces */
-  --as-paper: #fafaf8;
-  --as-paper-deep: #f2f2ee;
-  --as-surface: #ffffff;
-  --as-ink: #111827;
-  --as-muted: #525f73;
-  --as-subtle: #6b7688;
-  --as-line: rgba(15, 23, 42, 0.085);
-  --as-line-strong: rgba(15, 23, 42, 0.15);
+  /* Missing API × Raycast inspired obsidian surfaces (Aftershock cobalt identity) */
+  --as-midnight: #050608;
+  --as-navy: #0a0d12;
+  --as-navy-raised: #161b24;
+  --as-cobalt: #5b8af0;
+  --as-blue: #3b66c4;
+  --as-ice: rgba(91, 138, 240, 0.14);
+
+  /* Dark obsidian surface hierarchy */
+  --as-paper: #07090d;
+  --as-paper-deep: #0c0f15;
+  --as-surface: #0f131a;
+  --as-ink: #f4f6fa;
+  --as-muted: #98a4b8;
+  --as-subtle: #6e7b91;
+  --as-line: rgba(255, 255, 255, 0.08);
+  --as-line-strong: rgba(255, 255, 255, 0.15);
 
   /* Semantic recovery states */
-  --as-ok: #0f766e;
-  --as-ok-bg: rgba(15, 118, 110, 0.08);
-  --as-alert: #b45309;
-  --as-alert-bg: rgba(180, 83, 9, 0.08);
-  --as-danger: #b4232c;
-  --as-danger-bg: rgba(180, 35, 44, 0.07);
+  --as-ok: #34d399;
+  --as-ok-bg: rgba(52, 211, 153, 0.12);
+  --as-alert: #f59e0b;
+  --as-alert-bg: rgba(245, 158, 11, 0.12);
+  --as-danger: #f87171;
+  --as-danger-bg: rgba(248, 113, 113, 0.12);
 
-  /* Single clean typography system (Inter variable, locally bundled) */
+  /* Typography */
   --as-display: "Inter", "Segoe UI", system-ui, sans-serif;
   --as-font: "Inter", "Segoe UI", system-ui, sans-serif;
   --as-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
 
-  /* Subtle elevation */
-  --as-shadow-btn: 0 1px 2px rgba(15, 23, 42, 0.16);
-  --as-shadow-surface: 0 1px 2px rgba(15, 23, 42, 0.03);
-  --as-shadow-stage: 0 16px 40px -24px rgba(15, 23, 42, 0.28);
+  /* Elevation */
+  --as-shadow-btn: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 18px rgba(0, 0, 0, 0.4);
+  --as-shadow-surface: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px -16px rgba(0, 0, 0, 0.7);
+  --as-shadow-stage: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 28px 80px -24px rgba(0, 0, 0, 0.85);
 
-  /* Crisp, modest radii */
-  --as-radius-small: 4px;
-  --as-radius-control: 6px;
-  --as-radius-panel: 10px;
-  --as-radius-editorial: 12px;
+  /* Modest crisp radii */
+  --as-radius-small: 5px;
+  --as-radius-control: 8px;
+  --as-radius-panel: 12px;
+  --as-radius-editorial: 14px;
+}
+
+body {
+  background: var(--as-paper);
+  color: var(--as-ink);
 }

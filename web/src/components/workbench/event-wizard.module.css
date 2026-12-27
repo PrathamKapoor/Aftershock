@@ -3,7 +3,7 @@
   padding: 0 11px;
   border: 1px solid var(--as-line-strong);
   border-radius: 7px;
-  background: var(--as-surface);
+  background: #10141d;
   color: var(--as-ink);
   font-size: 12px;
   font-weight: 600;
@@ -30,7 +30,7 @@
   max-height: min(88vh, 820px);
   display: flex;
   flex-direction: column;
-  background: var(--as-surface);
+  background: #10141d;
   color: var(--as-ink);
   border: 1px solid var(--as-line-strong);
   border-radius: 14px;
@@ -130,7 +130,7 @@
   padding: 0 9px;
   border: 1px solid var(--as-line-strong);
   border-radius: 7px;
-  background: #fff;
+  background: #0d121a;
   color: var(--as-ink);
   font-size: 13px;
   width: 100%;
@@ -223,21 +223,22 @@
   padding: 0 16px;
   border-radius: 8px;
   border: 1px solid var(--as-line-strong);
-  background: #fff;
+  background: #0d121a;
   color: var(--as-ink);
   font-size: 13px;
   font-weight: 600;
 }
 
 .foot .primary {
-  background: var(--as-midnight);
-  border-color: var(--as-midnight);
-  color: #fff;
+  background: #f4f6fa;
+  border-color: #f4f6fa;
+  color: #07090d;
+  font-weight: 600;
   box-shadow: var(--as-shadow-btn);
 }
 
 .foot .primary:hover {
-  background: var(--as-navy-raised);
+  background: #ffffff;
 }
 
 @media (max-width: 680px) {
