@@ -1,0 +1,119 @@
+{
+  "fixture": "harbour",
+  "second_fault_rooms": [
+    "D",
+    "B"
+  ],
+  "recovery": {
+    "status": "verified",
+    "plan": "B10",
+    "roster_attempts": 0,
+    "replay_rows_inserted": null,
+    "outbox_attempts": 3,
+    "outbox_recipients": [
+      "all",
+      "delegates",
+      "makers"
+    ],
+    "checks": [
+      "redirect",
+      "reserve",
+      "publish",
+      "calendar",
+      "outbox"
+    ],
+    "paused_db": {
+      "volunteer_rows": 1,
+      "outbox_rows": 0,
+      "receipt_rows": 1,
+      "receipts": [
+        {
+          "key": "redirect",
+          "detail": "Volunteer assigned to redirect arrivals at A"
+        }
+      ]
+    },
+    "final_db": {
+      "volunteer_rows": 1,
+      "outbox_rows": 3,
+      "receipt_rows": 4,
+      "receipts": [
+        {
+          "key": "redirect",
+          "detail": "Volunteer assigned to redirect arrivals at A"
+        },
+        {
+          "key": "replacement-approval:reserve",
+          "detail": "Rooms reserved for approved plan"
+        },
+        {
+          "key": "replacement-approval:publish",
+          "detail": "Approved schedule published"
+        },
+        {
+          "key": "replacement-approval:outbox",
+          "detail": "Attendee notification queued"
+        }
+      ]
+    },
+    "interrupted_pid": 65676,
+    "interruption_exit": 73,
+    "paused_roster_attempts": 1
+  },
+  "idempotent_replay": {
+    "status": "verified",
+    "plan": "B10",
+    "roster_attempts": 1,
+    "replay_rows_inserted": 0,
+    "outbox_attempts": 3,
+    "outbox_recipients": [
+      "all",
+      "delegates",
+      "makers"
+    ],
+    "checks": [
+      "redirect",
+      "reserve",
+      "publish",
+      "calendar",
+      "outbox"
+    ],
+    "paused_db": {
+      "volunteer_rows": 1,
+      "outbox_rows": 0,
+      "receipt_rows": 1,
+      "receipts": [
+        {
+          "key": "redirect",
+          "detail": "Volunteer assigned to redirect arrivals at A"
+        }
+      ]
+    },
+    "final_db": {
+      "volunteer_rows": 1,
+      "outbox_rows": 3,
+      "receipt_rows": 4,
+      "receipts": [
+        {
+          "key": "redirect",
+          "detail": "Volunteer assigned to redirect arrivals at A"
+        },
+        {
+          "key": "replacement-approval:reserve",
+          "detail": "Rooms reserved for approved plan"
+        },
+        {
+          "key": "replacement-approval:publish",
+          "detail": "Approved schedule published"
+        },
+        {
+          "key": "replacement-approval:outbox",
+          "detail": "Attendee notification queued"
+        }
+      ]
+    },
+    "interrupted_pid": 66248,
+    "interruption_exit": 73,
+    "paused_roster_attempts": 1
+  }
+}

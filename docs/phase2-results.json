@@ -1,0 +1,2395 @@
+{
+  "all": {
+    "n": 120,
+    "statuses": {
+      "infeasible": 47,
+      "ready": 61,
+      "unknown": 12
+    },
+    "oracle_feasible": 69,
+    "matched": 108,
+    "matched_feasible": 61,
+    "matched_greedy": 58,
+    "plans_checked": 104,
+    "hard_violations": 0,
+    "omitted": 0,
+    "changed_sessions": 63,
+    "p50_ms": 1.2814,
+    "p95_ms": 5.1394
+  },
+  "held_out": {
+    "n": 24,
+    "statuses": {
+      "infeasible": 7,
+      "ready": 14,
+      "unknown": 3
+    },
+    "oracle_feasible": 15,
+    "matched": 21,
+    "matched_feasible": 14,
+    "matched_greedy": 14,
+    "plans_checked": 21,
+    "hard_violations": 0,
+    "omitted": 0,
+    "changed_sessions": 14,
+    "p50_ms": 1.4455,
+    "p95_ms": 9.15
+  },
+  "records": [
+    {
+      "seed": 27,
+      "index": 0,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.9956,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 1,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.8502,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 2,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": false,
+      "status": "ready",
+      "ms": 0.3904,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 3,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.7595,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 4,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.4558,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 5,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.9842,
+      "plans": 1,
+      "moves": 2,
+      "oracle_best": [
+        2,
+        65,
+        120,
+        0
+      ],
+      "greedy_score": [
+        2,
+        65,
+        120,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 6,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.405,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 7,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.715,
+      "plans": 3,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 8,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.6972,
+      "plans": 3,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 9,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "unknown",
+      "ms": 0.222,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 10,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.2516,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 11,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.575,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 12,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.6795,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 13,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.5068,
+      "plans": 3,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 14,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.3311,
+      "plans": 3,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 15,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.9554,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 16,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.3463,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 17,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.0109,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 18,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 4.5789,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 19,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "unknown",
+      "ms": 0.5239,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 20,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.4653,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 21,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.7049,
+      "plans": 3,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 22,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 2.7401,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 23,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.8431,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 24,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.2903,
+      "plans": 3,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 25,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.5191,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 26,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.6437,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 27,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.1419,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 28,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 2.8577,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 29,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "unknown",
+      "ms": 0.0895,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 30,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.564,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 31,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.2825,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 32,
+      "holdout": true,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 2.426,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 33,
+      "holdout": true,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.3914,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 34,
+      "holdout": true,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.7718,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        50
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        50
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 35,
+      "holdout": true,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 2.1981,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 36,
+      "holdout": true,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 2.2964,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 37,
+      "holdout": true,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.125,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        50
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        50
+      ]
+    },
+    {
+      "seed": 27,
+      "index": 38,
+      "holdout": true,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.604,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 27,
+      "index": 39,
+      "holdout": true,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "unknown",
+      "ms": 0.1703,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 0,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.4804,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 1,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 2.0268,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 2,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": false,
+      "status": "ready",
+      "ms": 0.389,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 3,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.0799,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 4,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 10.0677,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 5,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.0876,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 6,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.5814,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        50
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        50
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 7,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.7584,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 8,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.5985,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 9,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "unknown",
+      "ms": 0.1404,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 10,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.7131,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 11,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.7456,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 12,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.3598,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 13,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 4.2565,
+      "plans": 3,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 14,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.2803,
+      "plans": 3,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 15,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.622,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 16,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 2.39,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 17,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 5.1394,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 18,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.6725,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        50
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        50
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 19,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "unknown",
+      "ms": 0.2266,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 20,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 3.0346,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 21,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.5389,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        50
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        50
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 22,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 2.4136,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 23,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.8046,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 24,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.146,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 25,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.7483,
+      "plans": 3,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 26,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.1644,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 27,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.7551,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 28,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.5222,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        50
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        50
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 29,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "unknown",
+      "ms": 0.0766,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 30,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.3335,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 31,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.46,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 32,
+      "holdout": true,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 4.6935,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 33,
+      "holdout": true,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.3005,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 34,
+      "holdout": true,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.755,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 1227,
+      "index": 35,
+      "holdout": true,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.8335,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 36,
+      "holdout": true,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 9.15,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 37,
+      "holdout": true,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.5735,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        50
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        50
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 38,
+      "holdout": true,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.4996,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1227,
+      "index": 39,
+      "holdout": true,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "unknown",
+      "ms": 0.1446,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 0,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.009,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 1,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.0637,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 2,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": false,
+      "status": "ready",
+      "ms": 2.3774,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 3,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 5.5795,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 4,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.8298,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 5,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.8193,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 6,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.0833,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 7,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.7804,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 8,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.5266,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 9,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "unknown",
+      "ms": 0.0742,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": [
+        2,
+        115,
+        120,
+        0
+      ],
+      "greedy_score": [
+        2,
+        115,
+        120,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 10,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.4732,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        85,
+        60,
+        50
+      ],
+      "greedy_score": [
+        1,
+        85,
+        60,
+        50
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 11,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.4943,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 12,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.6352,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 13,
+      "holdout": false,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.0954,
+      "plans": 3,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 14,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.5469,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 15,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.0853,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        60,
+        50
+      ],
+      "greedy_score": [
+        1,
+        35,
+        60,
+        50
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 16,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.5211,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 17,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.074,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 18,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.517,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 19,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "unknown",
+      "ms": 0.2215,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 20,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.0961,
+      "plans": 1,
+      "moves": 2,
+      "oracle_best": [
+        2,
+        65,
+        120,
+        50
+      ],
+      "greedy_score": [
+        2,
+        65,
+        120,
+        50
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 21,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.7094,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 22,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.2982,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 23,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.478,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 24,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 11.762,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 25,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.5167,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 26,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 3.6629,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 27,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 2.56,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 28,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 6.7527,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 29,
+      "holdout": false,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "unknown",
+      "ms": 0.2336,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 30,
+      "holdout": false,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.3083,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 31,
+      "holdout": false,
+      "objective": "time",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.3821,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 32,
+      "holdout": true,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.5194,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 33,
+      "holdout": true,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 12.8079,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 34,
+      "holdout": true,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 1.6541,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 35,
+      "holdout": true,
+      "objective": "cost",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.8395,
+      "plans": 2,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        50
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        50
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 36,
+      "holdout": true,
+      "objective": "fewest",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 1.2352,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 37,
+      "holdout": true,
+      "objective": "time",
+      "oracle": true,
+      "greedy": true,
+      "status": "ready",
+      "ms": 0.8985,
+      "plans": 1,
+      "moves": 1,
+      "oracle_best": [
+        1,
+        35,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        35,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2026,
+      "index": 38,
+      "holdout": true,
+      "objective": "cost",
+      "oracle": false,
+      "greedy": false,
+      "status": "infeasible",
+      "ms": 0.5368,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": null,
+      "greedy_score": null
+    },
+    {
+      "seed": 2026,
+      "index": 39,
+      "holdout": true,
+      "objective": "fewest",
+      "oracle": true,
+      "greedy": true,
+      "status": "unknown",
+      "ms": 0.0775,
+      "plans": 0,
+      "moves": null,
+      "oracle_best": [
+        1,
+        85,
+        0,
+        0
+      ],
+      "greedy_score": [
+        1,
+        85,
+        0,
+        0
+      ]
+    }
+  ]
+}

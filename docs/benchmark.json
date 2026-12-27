@@ -1,0 +1,267 @@
+{
+  "seed": 271226,
+  "n": 30,
+  "feasible": 16,
+  "greedy": 1,
+  "correct": 30,
+  "q1": [
+    {
+      "restart": false,
+      "duplicates": 0,
+      "roster_attempts": 0,
+      "lunch": 780,
+      "checks": 5,
+      "ms": 107.88
+    },
+    {
+      "restart": true,
+      "duplicates": 0,
+      "roster_attempts": 1,
+      "lunch": 780,
+      "checks": 5,
+      "ms": 11.068
+    }
+  ],
+  "rows": [
+    {
+      "case": 0,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.166
+    },
+    {
+      "case": 1,
+      "held_out": false,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.092
+    },
+    {
+      "case": 2,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.077
+    },
+    {
+      "case": 3,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.069
+    },
+    {
+      "case": 4,
+      "held_out": false,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.042
+    },
+    {
+      "case": 5,
+      "held_out": false,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.041
+    },
+    {
+      "case": 6,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.061
+    },
+    {
+      "case": 7,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.071
+    },
+    {
+      "case": 8,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.08
+    },
+    {
+      "case": 9,
+      "held_out": false,
+      "feasible": true,
+      "greedy": true,
+      "valid": true,
+      "solver_ms": 0.29
+    },
+    {
+      "case": 10,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.134
+    },
+    {
+      "case": 11,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.06
+    },
+    {
+      "case": 12,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.086
+    },
+    {
+      "case": 13,
+      "held_out": false,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.066
+    },
+    {
+      "case": 14,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.053
+    },
+    {
+      "case": 15,
+      "held_out": false,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.033
+    },
+    {
+      "case": 16,
+      "held_out": false,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.03
+    },
+    {
+      "case": 17,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.048
+    },
+    {
+      "case": 18,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 1.665
+    },
+    {
+      "case": 19,
+      "held_out": false,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.045
+    },
+    {
+      "case": 20,
+      "held_out": false,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.041
+    },
+    {
+      "case": 21,
+      "held_out": false,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.034
+    },
+    {
+      "case": 22,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.055
+    },
+    {
+      "case": 23,
+      "held_out": false,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.032
+    },
+    {
+      "case": 24,
+      "held_out": false,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.056
+    },
+    {
+      "case": 25,
+      "held_out": true,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.033
+    },
+    {
+      "case": 26,
+      "held_out": true,
+      "feasible": true,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.055
+    },
+    {
+      "case": 27,
+      "held_out": true,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.062
+    },
+    {
+      "case": 28,
+      "held_out": true,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.034
+    },
+    {
+      "case": 29,
+      "held_out": true,
+      "feasible": false,
+      "greedy": false,
+      "valid": true,
+      "solver_ms": 0.032
+    }
+  ]
+}
