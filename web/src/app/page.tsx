@@ -42,7 +42,7 @@ type Plan = {
   digest: string;
 };
 type Receipt = { key: string; detail: string };
-type Check = { name: string; ok: boolean; at: string };
+type Check = { name: string; ok: boolean; at: string; scope?: "database" | "in_process_http" };
 type EventRoom = {
   id: string;
   name: string;
@@ -695,7 +695,7 @@ export default function Home() {
   const headline = paused
     ? "Reservation on hold"
     : verified
-      ? "Schedule verified"
+      ? "Internal schedule checks passed"
       : blocked
         ? status === "unknown"
           ? "More information needed"
@@ -1364,7 +1364,7 @@ export default function Home() {
             <h2>
               <Waypoints />{" "}
               {shown.checks.length
-                ? "Read-back checks"
+                ? "Internal verification"
                 : ready
                   ? "Repair options"
                   : "Event constraints"}
@@ -1447,10 +1447,11 @@ export default function Home() {
             ) : shown.checks.length ? (
               <>
                 <div className="checks">
+                  <p>External attendee access requires a separate browser check.</p>
                   {shown.checks.map((c) => (
                     <p key={c.name}>
                       {c.ok ? <CircleCheck /> : <TriangleAlert />}
-                      {c.name}
+                      {c.name} <small>{c.scope === "in_process_http" || ["attendee page", "calendar download"].includes(c.name) ? "In-process HTTP" : "Database"}</small>
                       <span>{c.ok ? "Passed" : "Failed"}</span>
                     </p>
                   ))}
@@ -1621,7 +1622,7 @@ export default function Home() {
                 {simulation
                   ? "Preview only"
                   : verified
-                    ? "Published to the attendee view"
+                    ? "Schedule published"
                     : status === "failed"
                       ? "Check the failed records"
                       : "Approval scope"}

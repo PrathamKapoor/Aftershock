@@ -4,8 +4,11 @@ import json
 import secrets
 import sqlite3
 import threading
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+
+from .storage import Postgres
 
 FIXTURE = Path(__file__).resolve().parent.parent / "contracts" / "event.json"
 EFFECTS = ["redirect", "reserve", "publish", "outbox"]
@@ -132,17 +135,7 @@ def _recipients(sessions):
     )
 
 
-class Store:
-    def __init__(self, path):
-        self.path = str(path)
-        self._lock = threading.RLock()
-        self.db = sqlite3.connect(
-            self.path, timeout=30, check_same_thread=False, isolation_level=None
-        )
-        self.db.row_factory = sqlite3.Row
-        self.db.execute("PRAGMA busy_timeout=30000")
-        self.db.execute("PRAGMA foreign_keys=ON")
-        self.db.executescript("""
+_SCHEMA = """
         CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, owner TEXT NOT NULL, token TEXT UNIQUE NOT NULL, state TEXT NOT NULL, expires TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT NOT NULL, detail TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS originals(run_id TEXT PRIMARY KEY, event TEXT NOT NULL);
@@ -152,18 +145,49 @@ class Store:
         CREATE TABLE IF NOT EXISTS reservations(run_id TEXT PRIMARY KEY, target TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS volunteer_roster(run_id TEXT PRIMARY KEY, volunteer TEXT NOT NULL, assignment TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS outbox(run_id TEXT NOT NULL, approval_key TEXT NOT NULL, recipient TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(run_id,approval_key,recipient));
-        """)
+        """
+_EVENT_COLUMNS = (
+    ("revision", "INTEGER"),
+    ("at", "TEXT"),
+    ("source", "TEXT"),
+    ("action", "TEXT"),
+    ("status", "TEXT"),
+    ("reason", "TEXT"),
+)
+
+
+class Store:
+    def __init__(self, path=None, *, database_url=None):
+        self.path = str(path)
+        self._lock = threading.RLock()
+        self.shared = database_url is not None
+        if self.shared:
+            self.db = Postgres(database_url, _SCHEMA, _EVENT_COLUMNS)
+            return
+        self.db = sqlite3.connect(
+            self.path, timeout=30, check_same_thread=False, isolation_level=None
+        )
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA busy_timeout=30000")
+        self.db.execute("PRAGMA foreign_keys=ON")
+        self.db.executescript(_SCHEMA)
         columns = {row["name"] for row in self.db.execute("PRAGMA table_info(events)")}
-        for name, declaration in (
-            ("revision", "INTEGER"),
-            ("at", "TEXT"),
-            ("source", "TEXT"),
-            ("action", "TEXT"),
-            ("status", "TEXT"),
-            ("reason", "TEXT"),
-        ):
+        for name, declaration in _EVENT_COLUMNS:
             if name not in columns:
                 self.db.execute(f"ALTER TABLE events ADD COLUMN {name} {declaration}")
+
+    @contextmanager
+    def _scope(self):
+        with self._lock:
+            if self.shared:
+                with self.db.scope():
+                    yield
+            else:
+                yield
+
+    def ready(self):
+        with self._scope():
+            self.db.execute("SELECT 1 FROM runs LIMIT 1").fetchone()
 
     def _begin(self):
         self.db.execute("BEGIN IMMEDIATE")
@@ -231,7 +255,10 @@ class Store:
             self._event(id, detail, action=key.split(":")[-1], status="completed")
 
     def _transaction(self, fn):
-        with self._lock:
+        with self._scope():
+            if self.shared:
+                with self.db.transaction():
+                    return fn()
             self._begin()
             try:
                 result = fn()
@@ -302,7 +329,7 @@ class Store:
         return self._transaction(op)
 
     def read(self, owner, id):
-        with self._lock:
+        with self._scope():
             return self._get(owner, id)
 
     def _replan(self, state, closures, trace, mode, objective="fewest", agent=None):
@@ -695,7 +722,8 @@ class Store:
             ):
                 names = names[1:]
             state["checks"] = [
-                {"name": name, "ok": ok, "at": _now()} for name, ok in names
+                {"name": name, "ok": ok, "at": _now(), "scope": "database"}
+                for name, ok in names
             ]
             state["checks"].extend(artifact_checks)
             state["status"] = (
@@ -812,7 +840,7 @@ class Store:
         return self._transaction(op)
 
     def events(self, owner, id, after):
-        with self._lock:
+        with self._scope():
             self._get(owner, id)
             return {
                 "events": [
@@ -825,7 +853,7 @@ class Store:
             }
 
     def original(self, owner, id):
-        with self._lock:
+        with self._scope():
             self._get(owner, id)
             row = self.db.execute(
                 "SELECT event FROM originals WHERE run_id=?", (id,)
@@ -865,9 +893,9 @@ class Store:
         return row
 
     def public(self, token):
-        with self._lock:
+        with self._scope():
             return json.loads(self._publicrow(token)["schedule"])
 
     def calendar(self, token):
-        with self._lock:
+        with self._scope():
             return bytes(self._publicrow(token)["calendar"])

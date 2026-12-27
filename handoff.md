@@ -30,3 +30,6 @@ The local launcher reached NVIDIA but stopped at its first response. Run Diagnos
 
 ### Hosted release checkpoint
 The Vercel production alias https://aftershock-harbour.vercel.app/ serves the organizer and attendee HTML. Health and readiness returned 200. The full public browser recovery has yet to be verified. GitHub push and live canary evidence remain pending.
+
+### Production attendee correction
+Use the shared PostgreSQL configuration and run the external production smoke before closing the incident. Earlier production uses temporary SQLite and can lose attendee links. Live diagnosis has an opt-in exact observed alias. Rerun the diagnostic through F in a network-enabled terminal.

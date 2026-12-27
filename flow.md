@@ -225,3 +225,6 @@ From an interactive terminal, masked input opens the pinned endpoint probe. Each
 
 ### Hosted frontend
 Vercel builds web/out. FastAPI wires the API and readiness routes first, then mounts the built export. Hosted runs use temporary instance storage.
+
+## Shared storage and public verification
+Vercel requires shared PostgreSQL and returns 503 for storage-backed API requests if unavailable. Each Store operation connects through the configured pooler. Transactions lock the write boundary before reading revisions. The HTTP/browser smoke process verifies the public publication separately.

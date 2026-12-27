@@ -21,7 +21,7 @@ def exercise(browser):
     p.get_by_label("Closed room").select_option("B")
     click("Find repairs")
     click("Move workshop to C · 10:00")
-    expect(p.get_by_text("Schedule verified", exact=True)).to_be_visible()
+    expect(p.get_by_text("Internal schedule checks passed", exact=True)).to_be_visible()
     reset()
     for choice in ["D", "DB"]:
         click("Find repairs")

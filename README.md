@@ -104,7 +104,10 @@ For an existing compatible browser, set `CHROMIUM_PATH` to its executable and om
 
 The preferred target is Vercel. Import the repository root as a [FastAPI project](https://vercel.com/docs/frameworks/backend/fastapi) on a free plan with Node 24. The entrypoint in pyproject.toml selects main:app. The build in vercel.json checks and generates the Next.js export. FastAPI mounts that export at the root after declaring the API routes. The hosted manual demo responds at https://aftershock-harbour.vercel.app/. Check /healthz for health and /readyz for SQLite readiness.
 
-**Temporary storage.** Vercel runs SQLite in instance-local temporary space. A cold start, second instance or redeploy may lose access to a run. Use the local single-process server to demonstrate durable recovery. The older render.yaml remains available as a single-process alternative with ephemeral storage.
+**Shared production storage.** The Vercel entry point requires PostgreSQL. In Neon, create an Aftershock project on the free plan and copy its pooled connection string. In the Vercel project under Settings ? Environment Variables, add it as sensitive `AFTERSHOCK_DATABASE_URL` for Production, then deploy. Verify `/readyz` reports `storage: postgresql`. A missing or unreachable database returns 503. Local development still uses SQLite. Existing temporary-host runs need to be recreated after switching storage.
+
+Run `python -m qa.production_smoke https://aftershock-harbour.vercel.app` from a network-enabled terminal with Playwright Chromium installed. This creates two synthetic organizer sessions and checks the published attendee link from separate guest contexts, retries after a delay, and validates downloaded calendar fields. With a second accessible deployment on the same database, add `--reader-url https://<second-deployment>` to test cross-deployment HTTP reads. The operator's seven checks cover the database and in-process HTTP. The smoke test separately verifies external HTTP and browser rendering.
+
 
 For live investigation obtain a separate [application key](https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b). Set the following under Vercel Project Settings → Environment Variables for the backend, then redeploy. For local use start the masked launcher above. A running process will not inherit values from another terminal.
 
@@ -125,3 +128,7 @@ One IST day, up to eight rooms, twelve sessions, six movable sessions and eight 
 After installing the Python dependencies, run `.\Diagnose-NVIDIA.cmd` in an interactive PowerShell. Enter the dedicated application key at the masked prompt. The diagnostic sends up to eleven small synthetic requests to the pinned NVIDIA endpoint and stops at the first failure. Its JSON reports status, latency, model IDs, finish reason, token counts, and tool argument validity. It excludes raw responses and reasoning text.
 
 A through D test plain text, JSON, a single tool call and tool continuation. E and F test Aftershock's grounded incident and objective-dependent recommendation. `--through C` stops after the tool call. After a supported configuration issue has been identified, `--tool-choice auto` or `--reasoning-effort none` can isolate that setting in a separate run. Confirm available included quota before running a probe.
+
+### NVIDIA response alias
+
+Some requests to the documented VL endpoint have returned `private/nvidia/nemotron-3.5-super-120b-a12b`. Set `AFTERSHOCK_ACCEPT_NVIDIA_ALIAS=1` in the same PowerShell or the Vercel backend environment only when opting into that observed identifier. Run `.\Diagnose-NVIDIA.cmd` after setting it. The outgoing endpoint and model stay pinned. Missing IDs and other aliases fail. The diagnostic distinguishes `exact` and `accepted_observed_alias`.

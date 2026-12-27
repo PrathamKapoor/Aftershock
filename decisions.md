@@ -175,3 +175,9 @@ The local live canary reached the provider once and finished without verified to
 
 ### D-018: Serve the Next.js export on Vercel
 The first deployed API was healthy while the organizer and attendee pages returned 404. Mount the built export from FastAPI on Vercel as in local rehearsals. The redeployed homepage, attendee page and readiness endpoints returned HTTP 200.
+
+### D-019 Shared hosted state
+The public recovery reproduced a split SQLite store. Use PostgreSQL in Vercel, serialize write transactions with a transaction-scoped advisory lock and keep SQLite locally. Label database and in-process checks. Use the external smoke runner for public access evidence.
+
+### D-020 Pinned NVIDIA alias
+A successful provider response used a specific, different model ID. The explicit opt-in accepts that exact pair. The canary and diagnostic report exact and alias acceptance separately.

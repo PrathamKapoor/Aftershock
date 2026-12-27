@@ -3,6 +3,7 @@
 import asyncio
 import os
 import secrets
+import sqlite3
 import time
 from collections import Counter
 from pathlib import Path
@@ -20,6 +21,7 @@ import event_io
 from engine.validate import validate
 from service import Error, Store
 from service.readback import check
+from service.storage import StorageUnavailable
 
 ROOT = Path(__file__).resolve().parent
 API = "/api/v1"
@@ -94,12 +96,20 @@ def owner(request: Request):
 
 
 def error(code, detail):
-    return JSONResponse({"detail": detail}, status_code=code)
+    return JSONResponse(
+        {"detail": detail}, status_code=code, headers={"Cache-Control": "no-store"}
+    )
 
 
-def create_app(path=None):
+def create_app(path=None, *, require_shared=False):
     api = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-    store = Store(path or os.getenv("AFTERSHOCK_DB", str(ROOT / "demo.sqlite")))
+    database_url = os.getenv("AFTERSHOCK_DATABASE_URL") if path is None else None
+    if database_url:
+        store = Store(database_url=database_url)
+    elif require_shared:
+        store = None
+    else:
+        store = Store(path or os.getenv("AFTERSHOCK_DB", str(ROOT / "demo.sqlite")))
     api.state.store = store
     hits = Counter()
     window = 0
@@ -144,6 +154,12 @@ def create_app(path=None):
                         413,
                         "Limit import requests to 48 KiB and other requests to 8 KiB.",
                     )
+        if (
+            store is None
+            and request.url.path.startswith(API)
+            and request.url.path != API + "/config"
+        ):
+            return error(503, "Shared schedule storage is not configured.")
         res = await call_next(request)
         res.headers.update(
             {
@@ -155,6 +171,8 @@ def create_app(path=None):
         )
         if request.url.path.startswith(API):
             res.headers["Cache-Control"] = "no-store"
+            res.headers["Vercel-CDN-Cache-Control"] = "no-store"
+            res.headers["CDN-Cache-Control"] = "no-store"
         return res
 
     @api.exception_handler(Error)
@@ -171,22 +189,30 @@ def create_app(path=None):
     def health():
         return {"ok": True}
 
+    @api.exception_handler(StorageUnavailable)
+    async def storage_error(req, exc):
+        return error(503, "Schedule store unavailable. Try again shortly.")
+
     @api.get("/readyz")
     def ready():
-        import sqlite3
-
+        if store is None:
+            return error(503, "Shared schedule storage is not configured.")
         try:
-            with store._lock:
-                store.db.execute("SELECT 1 FROM runs LIMIT 1").fetchone()
-        except sqlite3.Error:
-            return error(503, "Schedule store unavailable")
-        return {"ready": True, "temporary": bool(os.getenv("VERCEL"))}
+            store.ready()
+        except (sqlite3.Error, StorageUnavailable):
+            return error(503, "Schedule store unavailable.")
+        return {"ready": True, "storage": "postgresql" if store.shared else "sqlite"}
 
     @api.get(API + "/config")
     def config():
         from service.intake import configured
 
-        return {"live": configured(), "temporary": bool(os.getenv("VERCEL"))}
+        return {
+            "live": store is not None and configured(),
+            "storage": ("postgresql" if store.shared else "sqlite")
+            if store
+            else "unconfigured",
+        }
 
     @api.post(API + "/runs")
     def create(req: Request, response: Response, body: Fields):
@@ -401,7 +427,8 @@ def create_app(path=None):
                 transport=httpx.ASGITransport(app=api),
                 base_url="http://aftershock.local",
             ) as client:
-                return await check(client, state, selected)
+                checks = await check(client, state, selected)
+            return [dict(item, scope="in_process_http") for item in checks]
 
         return store.verify(key, id, state["revision"], asyncio.run(fetch()))
 

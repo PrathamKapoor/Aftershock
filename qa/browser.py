@@ -68,7 +68,7 @@ def run(browser, width, height):
     expect(page.get_by_text("Redirect saved", exact=False)).to_be_visible()
     snap("replacement")
     button("Move keynote to B · 10:00").click()
-    expect(page.get_by_text("Schedule verified", exact=True)).to_be_visible()
+    expect(page.get_by_text("Internal schedule checks passed", exact=True)).to_be_visible()
     expect(page.get_by_text("Passed", exact=True)).to_have_count(7)
     snap("verified")
     expect(guest.get_by_text("Seminar C", exact=False)).to_be_visible(timeout=9000)

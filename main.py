@@ -1,8 +1,5 @@
-"""Vercel FastAPI entry point. Uses temporary storage and the compiled Next.js export."""
-
-from pathlib import Path
-from tempfile import gettempdir
+"""Vercel entry point requiring shared PostgreSQL storage."""
 
 from app import create_app
 
-app = create_app(Path(gettempdir()) / "aftershock-demo.sqlite")
+app = create_app(require_shared=True)
