@@ -102,7 +102,7 @@ For an existing compatible browser, set `CHROMIUM_PATH` to its executable and om
 
 ## Optional backend and hosting
 
-The preferred target is Vercel. Import the repository root as a [FastAPI project](https://vercel.com/docs/frameworks/backend/fastapi) on a free plan with Node 24. The entrypoint in pyproject.toml selects main:app. The build in vercel.json checks the Next.js export and copies it to public/ for static hosting. The health endpoint is /api/v1/config. No deployed URL has been verified.
+The preferred target is Vercel. Import the repository root as a [FastAPI project](https://vercel.com/docs/frameworks/backend/fastapi) on a free plan with Node 24. The entrypoint in pyproject.toml selects main:app. The build in vercel.json checks and generates the Next.js export. FastAPI mounts that export at the root after declaring the API routes. The hosted manual demo responds at https://aftershock-harbour.vercel.app/. Check /healthz for health and /readyz for SQLite readiness.
 
 **Temporary storage.** Vercel runs SQLite in instance-local temporary space. A cold start, second instance or redeploy may lose access to a run. Use the local single-process server to demonstrate durable recovery. The older render.yaml remains available as a single-process alternative with ephemeral storage.
 

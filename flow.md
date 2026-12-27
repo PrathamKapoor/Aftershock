@@ -222,3 +222,6 @@ Home in web/src/app/page.tsx restores the first interval and lists additional in
 
 ## NVIDIA diagnostic
 From an interactive terminal, masked input opens the pinned endpoint probe. Each successful stage advances to plain text, JSON, tool selection, tool continuation, grounded incident and objective validation in sequence. Failed stages stop the run. The launcher canary also reports sanitized response metadata.
+
+### Hosted frontend
+Vercel builds web/out. FastAPI wires the API and readiness routes first, then mounts the built export. Hosted runs use temporary instance storage.

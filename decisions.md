@@ -172,3 +172,6 @@
 
 ### D-017: Diagnose the NVIDIA response at each stage
 The local live canary reached the provider once and finished without verified tool or model evidence. Record sanitized HTTP and response metadata, progressively test capabilities, and keep the existing model identity gate pending evidence.
+
+### D-018: Serve the Next.js export on Vercel
+The first deployed API was healthy while the organizer and attendee pages returned 404. Mount the built export from FastAPI on Vercel as in local rehearsals. The redeployed homepage, attendee page and readiness endpoints returned HTTP 200.

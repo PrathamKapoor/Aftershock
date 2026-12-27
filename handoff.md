@@ -27,3 +27,6 @@ Read decisions.md and flow.md before changes. Verify current Git and remote stat
 
 ## Live inference follow-up
 The local launcher reached NVIDIA but stopped at its first response. Run Diagnose-NVIDIA.cmd from an interactive terminal with the dedicated application key and use the sanitized report to identify the first failing stage. The sandbox network remains restricted.
+
+### Hosted release checkpoint
+The Vercel production alias https://aftershock-harbour.vercel.app/ serves the organizer and attendee HTML. Health and readiness returned 200. The full public browser recovery has yet to be verified. GitHub push and live canary evidence remain pending.

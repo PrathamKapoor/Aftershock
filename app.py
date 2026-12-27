@@ -458,7 +458,7 @@ def create_app(path=None):
             headers={"Content-Disposition": "attachment; filename=event.ics"},
         )
 
-    if not os.getenv("VERCEL") and (ROOT / "web/out").is_dir():
+    if (ROOT / "web/out").is_dir():
         api.mount("/", StaticFiles(directory=ROOT / "web/out", html=True))
     return api
 

@@ -1,4 +1,4 @@
-"""Vercel FastAPI entry point. Files in public/ are served by the hosting platform."""
+"""Vercel FastAPI entry point. Uses temporary storage and the compiled Next.js export."""
 
 from pathlib import Path
 from tempfile import gettempdir
