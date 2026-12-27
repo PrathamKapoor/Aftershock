@@ -15,8 +15,16 @@ def exercise(browser):
 
     def reset():
         p.once("dialog", lambda d: d.accept())
-        click("Reset")
-        expect(p.get_by_text("Event schedule", exact=True)).to_be_visible()
+        with p.expect_response(
+            lambda response: response.url.endswith("/reset")
+        ) as reply:
+            click("Reset")
+        assert reply.value.ok
+        expect(
+            p.get_by_role(
+                "heading", name="Keep the event moving when the plan changes."
+            )
+        ).to_be_visible()
 
     p.get_by_label("Closed room").select_option("B")
     click("Find repairs")
@@ -42,7 +50,11 @@ def exercise(browser):
         assert sum(r["key"] == "redirect" for r in data["receipts"]) == 1
         reset()
     p.get_by_label("Closed room").select_option("C")
-    click("Find repairs")
+    with p.expect_response(
+        lambda response: response.url.endswith("/incidents")
+    ) as reply:
+        click("Find repairs")
+    assert reply.value.status == 422
     expect(p.get_by_text("No published session", exact=False)).to_be_visible()
     print("PASS workshop only, D, DB, recalculation after reload, no impact")
     p.close()
