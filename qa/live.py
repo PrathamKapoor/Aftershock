@@ -37,6 +37,7 @@ def main():
         sent=False,
         provider_reached=False,
         identity_returned_and_matched=False,
+        accepted_observed_alias=False,
         tool_verified=False,
         recommendation_verified=False,
         deployed_verified=False,
@@ -60,7 +61,8 @@ def main():
                 and result["closures"] == [dict(room="A", start=600, end=840)]
             )
             report["recommendation_verified"] = (
-                report["tool_verified"]
+                meter.identity
+                and report["tool_verified"]
                 and result["objective"] == "time"
                 and result["recommended"] == "B10"
             )
@@ -69,7 +71,8 @@ def main():
         report.update(
             sent=meter.requests > 0,
             provider_reached=meter.reached,
-            identity_returned_and_matched=meter.identity,
+            identity_returned_and_matched=meter.identity and not meter.observed_alias,
+            accepted_observed_alias=meter.observed_alias,
             requests=meter.requests,
         )
     print(json.dumps(report))

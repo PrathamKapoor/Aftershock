@@ -36,6 +36,10 @@ def main():
             os.environ["AFTERSHOCK_API_KEY"] = getpass.getpass(
                 "Dedicated NVIDIA application key (hidden): "
             ).strip()
+        if os.getenv(intake._ALIAS_ENV) == "1":
+            print(
+                "Observed NVIDIA serving alias is enabled for this launch.", flush=True
+            )
         check = subprocess.run([sys.executable, "-m", "qa.live", "--send"], check=False)
         if check.returncode:
             raise SystemExit(

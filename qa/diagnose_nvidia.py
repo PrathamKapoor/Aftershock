@@ -139,15 +139,13 @@ def metadata(data, status, payload, key):
     )
     if isinstance(details, dict) and type(details.get("reasoning_tokens")) is int:
         result["usage"]["reasoning_tokens"] = details["reasoning_tokens"]
+    identity = intake.model_identity(payload["model"], data.get("model"))
+    result["model_identity"] = identity
     if status and status < 300:
         if not message:
             result["category"] = "invalid_response_shape"
-        elif data.get("model") != payload["model"]:
-            result["category"] = (
-                "model_identity_mismatch"
-                if data.get("model")
-                else "model_identity_missing"
-            )
+        elif identity in ("missing", "mismatch"):
+            result["category"] = "model_identity_" + identity
         elif first.get("finish_reason") == "length":
             result["category"] = "max_tokens_exhausted"
     return result

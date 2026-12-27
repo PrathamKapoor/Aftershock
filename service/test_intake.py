@@ -64,7 +64,7 @@ def mock_http(monkeypatch, messages, captured=None):
             pass
 
         def json(self):
-            return {"choices": [{"message": self.message}]}
+            return {"model": intake._MODEL, "choices": [{"message": self.message}]}
 
     class Client:
         def __init__(self, **kwargs):

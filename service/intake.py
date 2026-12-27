@@ -20,6 +20,7 @@ class Investigation:
     requests: int = 0
     reached: bool = False
     identity: bool = False
+    observed_alias: bool = False
     observe: Callable | None = None
     key: str | None = None
 
@@ -28,6 +29,8 @@ active: ContextVar[Investigation | None] = ContextVar("active", default=None)
 
 _BASE = "https://integrate.api.nvidia.com/v1"
 _MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+_OBSERVED_ALIAS = "private/nvidia/nemotron-3.5-super-120b-a12b"
+_ALIAS_ENV = "AFTERSHOCK_ACCEPT_NVIDIA_ALIAS"
 _MAX_CALLS = 30
 _lock = threading.Lock()
 _calls = 0
@@ -56,6 +59,18 @@ _TOOLS = [
         ("inspect_commitments", "Read event commitments"),
     ]
 ]
+
+
+def model_identity(requested, returned):
+    """Classify the pinned response identifier and the opt-in observed alias."""
+    if not isinstance(returned, str) or not returned:
+        return "missing"
+    if requested == _MODEL:
+        if returned == _MODEL:
+            return "exact"
+        if returned == _OBSERVED_ALIAS and os.getenv(_ALIAS_ENV) == "1":
+            return "accepted_observed_alias"
+    return "mismatch"
 
 
 def configured():
@@ -304,10 +319,14 @@ def _post(payload, remaining):
         raise RuntimeError(
             "Live interpretation failed. Please retry or use manual entry."
         )
-    if not isinstance(data, dict) or data.get("model", _MODEL) != _MODEL:
+    identity = model_identity(
+        payload.get("model"), data.get("model") if isinstance(data, dict) else None
+    )
+    if identity not in ("exact", "accepted_observed_alias"):
         raise RuntimeError("Unexpected model identity or response")
-    if activity and data.get("model") == _MODEL:
+    if activity:
         activity.identity = True
+        activity.observed_alias |= identity == "accepted_observed_alias"
     return data
 
 
